@@ -51,8 +51,8 @@ The following lifecycle updates were verified against official vendor documentat
 
 ## 3. Official Video Library Verification
 
-- **20 verified embeddable videos** (`youtube-nocookie.com` with `loading="lazy"`) verified directly against YouTube's `oEmbed` API and `youtube-nocookie.com/embed` playback availability (`ok: True, blocked: False`) across Microsoft Mechanics, Microsoft 365 Developer, Microsoft Reactor, AWS Events, AWS Developers, Amazon Web Services, Google Cloud Tech, Google Cloud, GitHub, Vercel, HashiCorp, Anthropic, LangChain, OpenAI, Hugging Face, NVIDIA, CNCF, and TechWorld with Nana (Docker).
-- Individual service detail pages (`/service/<id>`) without a pinned verified video ID display an explicit *Embedded Video Unavailable* notice alongside direct Official Documentation and Official Vendor Channel links (zero fabricated video IDs).
+- **33 verified embeddable videos** (`youtube-nocookie.com` with `loading="lazy"`) organized into a **7-Step Fresher → AI Forward Deployed Engineer** curriculum (`Step 1` Cloud & AI Foundations through `Step 7` AI Observability & AIOps), verified directly against YouTube's `oEmbed` API and `youtube-nocookie.com/embed` playback availability (`ok: True, blocked: False`) across AWS, Google Cloud, Microsoft, OpenAI, Anthropic, Vercel, Sonar (SonarQube), Playwright, LangChain, GitHub, HashiCorp, Hugging Face, Grafana, NVIDIA, CNCF, and TechWorld with Nana (Docker).
+- Individual service detail pages (`/service/<id>`) without a pinned verified video ID display direct Official Documentation and Official Vendor Channel links (zero fabricated video IDs).
 
 ---
 

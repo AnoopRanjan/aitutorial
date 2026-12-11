@@ -470,7 +470,10 @@
             <ul style="margin:0 0 0.85rem;padding-left:1.15rem;font-size:0.87rem;">${(t.outcomes || []).map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;padding-top:0.5rem;border-top:1px solid var(--border-subtle);">
               <span style="font-size:0.82rem;color:var(--text-muted);"><strong>Assessment:</strong> ${esc(t.assessment)}</span>
-              <a href="${esc(t.link)}" class="btn btn-outline btn-sm">Open Track ↗</a>
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                ${t.video_step_url ? `<a href="${esc(t.video_step_url)}" class="btn btn-primary btn-sm">Step Videos ↗</a>` : ""}
+                <a href="${esc(t.link)}" class="btn btn-outline btn-sm">Study Literature ↗</a>
+              </div>
             </div>
           </article>`
           )

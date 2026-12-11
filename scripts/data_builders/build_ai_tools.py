@@ -648,6 +648,7 @@ AI_TOOL_SPECS = [
         "status_code": "ga",
         "summary": "Cross-browser end-to-end testing framework by Microsoft with auto-waiting, trace viewer, and AI-assisted test generation/MCP integration.",
         "docs": "https://playwright.dev/docs/intro",
+        "video_id": "vid-playwright-beginners",
     },
     {
         "name": "Selenium",
@@ -702,8 +703,9 @@ AI_TOOL_SPECS = [
         "category": "AI Testing and Security",
         "difficulty": "intermediate",
         "status_code": "ga",
-        "summary": "Continuous code quality and SAST platform enforcing quality gates on bugs, code smells, test coverage, and AI-generated code debt.",
+        "summary": "Continuous code quality and SAST platform enforcing quality gates on bugs, code smells, compatibility, test coverage, and AI-generated code debt.",
         "docs": "https://docs.sonarsource.com/sonarqube-server/latest/",
+        "video_id": "vid-sonarqube-beginners",
     },
     {
         "name": "Snyk",

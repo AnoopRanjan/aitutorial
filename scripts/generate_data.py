@@ -37,6 +37,11 @@ def write_json(filename: str, payload: object) -> None:
     target = out_dir / filename
     with target.open("w", encoding="utf-8") as handle:
         json.dump(payload, handle, separators=(",", ":"), ensure_ascii=False)
+    if filename == "videos.json":
+        api_target = ROOT_DIR / "api" / "videos.json"
+        api_target.parent.mkdir(parents=True, exist_ok=True)
+        with api_target.open("w", encoding="utf-8") as handle:
+            json.dump(payload, handle, separators=(",", ":"), ensure_ascii=False)
 
 
 def main() -> None:

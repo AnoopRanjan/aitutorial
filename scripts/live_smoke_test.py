@@ -35,6 +35,7 @@ ROUTES = [
 
 
 def main() -> None:
+    videos_embed_count = 0
     for route in ROUTES:
         with urllib.request.urlopen(BASE_URL + route, timeout=8) as resp:
             body = resp.read().decode("utf-8")
@@ -42,8 +43,8 @@ def main() -> None:
             assert 'data-theme="light"' in body, f"Missing light theme on {route}"
             if route == "/videos":
                 assert "Video Unavailable for Embed" not in body
-                embed_count = body.count("youtube-nocookie.com/embed/")
-                assert embed_count == 20, f"Expected 20 embeds, got {embed_count}"
+                videos_embed_count = body.count("youtube-nocookie.com/embed/")
+                assert videos_embed_count == 33, f"Expected 33 embeds, got {videos_embed_count}"
 
     with urllib.request.urlopen(BASE_URL + "/api/search?q=Bedrock", timeout=8) as resp:
         search_data = json.loads(resp.read().decode("utf-8"))
@@ -65,7 +66,7 @@ def main() -> None:
         assert quiz_data["passed"] is True
         assert quiz_data["score_percent"] == 100.0
 
-    print(f"LIVE SMOKE TEST PASSED: {len(ROUTES)} routes, 20 video embeds, /api/search, and /api/quiz/submit")
+    print(f"LIVE SMOKE TEST PASSED: {len(ROUTES)} routes, {videos_embed_count} video embeds, /api/search, and /api/quiz/submit")
 
 
 if __name__ == "__main__":
