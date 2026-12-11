@@ -6,6 +6,80 @@ A light-first, responsive educational web platform built with **Python 3 / Flask
 
 ---
 
+## What You Will Study (Complete Tutorial Curriculum)
+
+Every module pairs **beginner-friendly explanations** with **enterprise solution architecture** guidance, verified product statuses (Generally Available, Public Preview, Deprecated, or Retired), code snippets, and architecture diagrams:
+
+| Study Area | Coverage | What You Master |
+| :--- | :--- | :--- |
+| **100-Hour Learning Roadmap** | 11 structured tracks (`100 hrs`) | Cloud fundamentals (5h), GenAI (10h), AI Frontend (10h), Python Backend (10h), DB & APIs (5h), Azure AI (10h), AWS AI (10h), GCP AI (10h), Agentic AI & RAG (10h), DevSecOps & CI/CD (10h), Enterprise Deployment (10h) |
+| **20-Stage Automated SDLC** | Stages `1–20` | End-to-end AI automation from business requirements, PRDs, and wireframes to Python REST APIs, SQL/pgvector schemas, OAuth/OIDC auth, RAG, agents, Pytest/Playwright, CodeQL/Trivy/Garak security, Terraform/Bicep IaC, GitHub Actions CI/CD, and AIOps incident triage—with mandatory **Human-in-the-Loop (HITL)** approval gates |
+| **Microsoft Azure AI** | `67` verified services | Microsoft Foundry, Azure OpenAI, Foundry Agent Service (classic vs GA Responses API), Azure AI Search, Semantic Kernel, Microsoft Agent Framework, AutoGen, Container Apps, AKS, Microsoft Fabric vs Synapse, Azure Managed Redis, Entra ID, Key Vault, Defender, Sentinel, and Private Link |
+| **Amazon AWS AI** | `69` verified services | Amazon Bedrock, AgentCore, Knowledge Bases, Guardrails, Amazon Nova, SageMaker Unified Studio, Amazon Q Developer/Business, Kiro, Strands Agents SDK, Lambda, Fargate, EKS, Aurora, DynamoDB, OpenSearch, Step Functions, CodePipeline, CDK, IAM, and Control Tower |
+| **Google Cloud AI** | `67` verified services | Vertex AI, Gemini models, Google AI Studio, Agent Development Kit (ADK), Vertex AI Agent Engine, Vertex AI Search/Vector Search, Google Antigravity, Firebase Studio, Cloud Run, GKE, BigQuery, AlloyDB, Cloud Spanner, Cloud Build/Deploy, Cloud Armor, and VPC Service Controls |
+| **Independent AI Tools** | `116` tools across `9` categories | Coding agents (Codex, Claude Code, Cursor, Windsurf, Cline, Aider, OpenHands, Roo Code retired notice), Frontend builders (Vercel v0, Lovable, Bolt.new, Figma Make), Models (OpenAI, Anthropic, Llama, Mistral, DeepSeek, Groq, Ollama, NVIDIA NIM), Agent frameworks (LangGraph, CrewAI, Pydantic AI, MCP, A2A), Vector DBs, Workflow tools (n8n, Dify, Temporal), Testing & Security (Playwright, Pytest, Promptfoo, Garak), DevOps, and Observability (LangSmith, Langfuse, Arize Phoenix, OpenTelemetry) |
+| **12 SDLC Engineering Modules** | Deep-dive topic guides | Dedicated guides for AI Frontend, AI Backend, Database Automation, Agentic AI, GenAI & RAG, Testing Automation, AI Cybersecurity, Infrastructure as Code, DevOps & CI/CD, Cloud Deployment, Monitoring & AIOps, and Multi-Cloud Architecture |
+| **Multi-Cloud Comparison** | `21` architecture categories | Side-by-side comparison of Azure, AWS, GCP, and independent tools highlighting real architectural differences rather than treating services as identical clones |
+| **18 Real-World Projects** | End-to-end blueprints | Full-stack Python/Vercel apps, enterprise RAG chatbots, Bedrock/Gemini assistants, multi-cloud AI routers, document extraction pipelines, MCP/A2A agent teams, Terraform IaC, Playwright testing, and HITL approval workflows |
+| **Future Technologies** | `29` technologies | Objective maturity classification distinguishing Generally Available, Public Preview, Experimental Research, and Future Predictions |
+| **Certifications, Videos, Interview & Quizzes** | Career & verification tools | Current verified certifications (Azure `AI-901`, `AI-103`, `AZ-305`; AWS `AIF-C01`, `MLA-C02`, `SAA-C03`; GCP `GenAI Leader`, `PCA`, `PMLE`), **20** verified `youtube-nocookie.com` embeds, interview Q&A, glossary, and server-graded quizzes |
+
+---
+
+## Architecture & Data Flow Diagrams (DFD)
+
+### 1. Level 0 Context DFD — External Entities & System Boundaries
+
+```mermaid
+flowchart LR
+  Learner["Learner / Architect (Browser UI)"]
+  LocalStore[("Browser localStorage (Theme, Bookmarks, Progress, Quiz Scores)")]
+  VercelApp["AI Cloud Academy (Vercel Serverless Flask App)"]
+  StudyData[("Bundled JSON Study Store (data/*.json)")]
+  YouTube["YouTube No-Cookie Embeds & Official Vendor Docs"]
+
+  Learner -->|"HTTPS GET / POST Requests (Search, Filters, Quiz Answers)"| VercelApp
+  VercelApp -->|"HTML5 / Jinja2 Views, JSON APIs & CSP Headers"| Learner
+  Learner <-->|"Persist Theme, Bookmarks & 100-hr Progress"| LocalStore
+  StudyData -->|"Read-Only Cached JSON Load (lru_cache)"| VercelApp
+  VercelApp -->|"Lazy-Loaded Embed URLs & Doc Links"| YouTube
+```
+
+### 2. Level 1 Application DFD — Serverless Request, Validation & Grading Flow
+
+```mermaid
+flowchart TD
+  Client["Browser Client (Light/Dark UI + ES6+ Scripts)"] --> Edge["Vercel Edge & vercel.json Rewrites"]
+  Edge --> WSGI["api/index.py (WSGI Entrypoint)"]
+  WSGI --> Router["app/routes.py (25+ Web Routes & /api/* Blueprint)"]
+
+  Router -->|"Page Render"| Templates["Jinja2 Templates + Static Assets (CSS/JS/SVG)"]
+  Router -->|"API Query / Quiz Payload"| Validator["Server-Side Input Validation (Services & Bounds)"]
+
+  Validator -->|"Invalid Input"| Err400["HTTP 400 / 404 JSON or Error Page"]
+  Validator -->|"Valid Query"| ServiceLayer["app/services.py (Filter, Search, Paginate, Grade)"]
+  ServiceLayer <-->|"Stateless Read"| DataJSON[("15 JSON Files (319 Services, 20 SDLC, 18 Projects)")]
+
+  ServiceLayer -->|"POST /api/quiz/submit Result"| QuizResp["Graded Score & Explanations JSON"]
+  Templates -->|"Response + CSP & Security Headers"| Client
+  QuizResp -->|"Saved Locally in localStorage"| Client
+```
+
+### 3. Level 1 Curriculum DFD — 20-Stage AI-Automated SDLC & Human Gates
+
+```mermaid
+flowchart LR
+  Req["Stages 1-3: Business Goals, PRDs & Solution Architecture"] --> Build["Stages 4-8: UI/UX, Frontend, Python API, SQL/pgvector & Auth"]
+  Build --> AI["Stages 9-11: GenAI, Hybrid RAG & MCP/A2A Agents"]
+  AI --> Verify["Stages 12-14: Pytest, Playwright, AI Review, CodeQL & Garak"]
+  Verify --> GateSec{"Human Gate: Security, Auth & Schema Approval"}
+  GateSec -->|"Approved"| Infra["Stages 15-17: Terraform/Bicep IaC, Git & GitHub Actions CI"]
+  Infra --> GateProd{"Human Gate: Production Deploy & Destructive Infra"}
+  GateProd -->|"Approved"| Ops["Stages 18-20: Cloud/Vercel Deploy, OpenTelemetry & AIOps Triage"]
+```
+
+---
+
 ## Key Capabilities
 
 - **Light-First Design + Dark Mode Toggle**: Clean high-contrast light theme by default with instant Light/Dark switching (`localStorage`).
