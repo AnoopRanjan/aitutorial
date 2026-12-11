@@ -1,14 +1,27 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
   "functions": {
     "api/index.py": {
-      "includeFiles": "{app/**,templates/**,static/**,data/**}"
+      "includeFiles": "{app/**,templates/**,public/data/**}"
     }
   },
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/videos",
       "destination": "/api/index"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/service/:id",
+      "destination": "/service.html"
+    },
+    {
+      "source": "/topics/:slug",
+      "destination": "/topic.html"
     }
   ]
 }

@@ -27,13 +27,13 @@ def validate_internal_routes_and_links() -> list[str]:
             if resp.status_code != 200:
                 errors.append(f"Sidebar route {path} returned HTTP {resp.status_code}")
 
-    # Verify every video_id reference in service JSONs exists in videos.json
-    videos_path = ROOT_DIR / "data" / "videos.json"
+    # Verify every video_id reference in service JSONs exists in public/data/videos.json
+    videos_path = ROOT_DIR / "public" / "data" / "videos.json"
     with videos_path.open("r", encoding="utf-8") as handle:
         video_ids = {v["id"] for v in json.load(handle)}
 
     for fname in ("azure.json", "aws.json", "gcp.json", "ai_tools.json"):
-        with (ROOT_DIR / "data" / fname).open("r", encoding="utf-8") as handle:
+        with (ROOT_DIR / "public" / "data" / fname).open("r", encoding="utf-8") as handle:
             for item in json.load(handle):
                 vid_ref = item.get("video_id")
                 if vid_ref and vid_ref not in video_ids:

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Scenario-driven AI &amp; Cloud Architect interview preparation." />
+  <title>Interview Preparation — AI Cloud Architecture &amp; Automation Academy</title>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/app.js" defer></script>
+  <script src="/js/progress.js" defer></script>
+  <script src="/js/search.js" defer></script>
+  <script src="/js/pages.js" defer></script>
+</head>
+<body data-page="interview">
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="academy-sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="/" class="brand-link">
+          <img src="/images/favicon.svg" alt="" class="brand-logo" />
+          <span>AI Cloud Academy</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+        <div class="nav-group-title">Core Academy</div>
+        <a href="/" class="nav-link"><span>Home</span></a>
+        <a href="/roadmap" class="nav-link"><span>Learning Roadmap</span></a>
+        <a href="/sdlc" class="nav-link"><span>20-Stage Automated SDLC</span></a>
+        </div>
+        <div class="nav-group">
+        <div class="nav-group-title">Cloud &amp; AI Catalogues</div>
+        <a href="/azure" class="nav-link"><span>Microsoft Azure AI</span><span class="nav-dot azure" aria-hidden="true"></span></a>
+        <a href="/aws" class="nav-link"><span>Amazon AWS AI</span><span class="nav-dot aws" aria-hidden="true"></span></a>
+        <a href="/gcp" class="nav-link"><span>Google Cloud AI</span><span class="nav-dot gcp" aria-hidden="true"></span></a>
+        <a href="/ai-tools" class="nav-link"><span>Independent AI Tools</span><span class="nav-dot ai_tools" aria-hidden="true"></span></a>
+        </div>
+        <div class="nav-group">
+        <div class="nav-group-title">AI SDLC Engineering</div>
+        <a href="/topics/ai-frontend-development" class="nav-link"><span>AI Frontend Development</span></a>
+        <a href="/topics/ai-backend-development" class="nav-link"><span>AI Backend Development</span></a>
+        <a href="/topics/database-automation" class="nav-link"><span>Database Automation</span></a>
+        <a href="/topics/agentic-ai" class="nav-link"><span>Agentic AI</span></a>
+        <a href="/topics/generative-ai-and-rag" class="nav-link"><span>Generative AI and RAG</span></a>
+        <a href="/topics/ai-testing-automation" class="nav-link"><span>AI Testing Automation</span></a>
+        <a href="/topics/ai-cybersecurity" class="nav-link"><span>AI Cybersecurity</span></a>
+        </div>
+        <div class="nav-group">
+        <div class="nav-group-title">Infra, DevOps &amp; Architecture</div>
+        <a href="/topics/infrastructure-as-code" class="nav-link"><span>Infrastructure as Code</span></a>
+        <a href="/topics/devops-and-cicd" class="nav-link"><span>DevOps and CI/CD</span></a>
+        <a href="/topics/cloud-deployment" class="nav-link"><span>Cloud Deployment</span></a>
+        <a href="/topics/monitoring-and-aiops" class="nav-link"><span>Monitoring and AIOps</span></a>
+        <a href="/topics/multi-cloud-architecture" class="nav-link"><span>Multi-Cloud Architecture</span></a>
+        <a href="/future" class="nav-link"><span>Future Technologies</span></a>
+        </div>
+        <div class="nav-group">
+        <div class="nav-group-title">Practice, Certs &amp; Reference</div>
+        <a href="/projects" class="nav-link"><span>Real-World Projects</span></a>
+        <a href="/interview" class="nav-link"><span>Interview Preparation</span></a>
+        <a href="/certifications" class="nav-link"><span>Certification Roadmap</span></a>
+        <a href="/videos" class="nav-link"><span>Official Video Library</span></a>
+        <a href="/comparison" class="nav-link"><span>Cloud Service Comparison</span></a>
+        <a href="/quiz" class="nav-link"><span>Quizzes &amp; Assessments</span></a>
+        <a href="/glossary" class="nav-link"><span>Glossary</span></a>
+        <a href="/reports" class="nav-link"><span>Verification &amp; Readiness</span></a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle navigation menu">☰ Menu</button>
+          <div class="global-search-wrap">
+            <label for="global-search-input" class="sr-only">Search services, SDLC stages, projects, and glossary</label>
+            <input
+              id="global-search-input"
+              type="search"
+              class="global-search-input"
+              placeholder="Search Azure, AWS, GCP, AI tools, SDLC, projects... (press /)"
+              autocomplete="off"
+            />
+            <div class="search-results-dropdown" id="global-search-results" role="region" aria-label="Search results"></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill-stat hide-mobile" title="Completed modules stored in browser localStorage">
+            ✓ <span id="topbar-completed-count">0</span> Completed
+          </span>
+          <span class="pill-stat hide-mobile" title="Bookmarked modules stored in browser localStorage">
+            ★ <span id="topbar-bookmark-count">0</span> Saved
+          </span>
+          <button type="button" class="btn btn-outline btn-sm" id="theme-toggle-btn">
+            🌙 Dark Mode
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content" id="page-root">
+        <section class="hero-card" style="padding:1.65rem 1.85rem;">
+          <h1 class="hero-title" style="font-size:1.85rem;">Interview Preparation</h1>
+          <p class="hero-subtitle" style="margin-bottom:0;">Scenario-driven AI &amp; Cloud Architect interview preparation.</p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div>
+          <strong>AI Cloud Architecture &amp; Automation Academy</strong> — From Idea to Production — Master the Future of AI-Powered Software Engineering
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="/sdlc">20-Stage SDLC</a>
+          <a href="/comparison">Multi-Cloud Comparison</a>
+          <a href="/videos">Official Videos (Python)</a>
+          <a href="/reports">Verification &amp; Readiness</a>
+          <a href="/api/health">REST API Health</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

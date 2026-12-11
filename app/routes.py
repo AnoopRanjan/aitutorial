@@ -1,13 +1,17 @@
-"""Web page routes and stateless REST API endpoints."""
+"""Python Flask routes: /videos (Python page), /api/* REST endpoints, and local static public/ parity."""
 
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from pathlib import Path
 
-from flask import Blueprint, abort, jsonify, render_template, request
+from flask import Blueprint, abort, jsonify, render_template, request, send_from_directory
 
 from . import services
 from .services import ValidationError
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+PUBLIC_DIR = ROOT_DIR / "public"
 
 web_bp = Blueprint("web", __name__)
 api_bp = Blueprint("api", __name__)
@@ -29,202 +33,8 @@ def handle_validation_error(err: ValidationError):
 
 
 # ---------------------------------------------------------------------------
-# Web Page Routes (All 25 Navigation Pages + SDLC, Service Detail, Quiz, Reports)
+# Python-Rendered Video Page (/videos)
 # ---------------------------------------------------------------------------
-
-
-@web_bp.route("/")
-def home():
-    summary = services.get_coverage_summary()
-    roadmap = services.get_roadmap()
-    featured_projects = services.get_projects()[:6]
-    featured_videos = [v for v in services.get_videos() if v.get("video_available")][:3]
-    sdlc_preview = services.get_sdlc_stages()[:6]
-    return render_template(
-        "index.html",
-        summary=summary,
-        roadmap=roadmap,
-        featured_projects=featured_projects,
-        featured_videos=featured_videos,
-        sdlc_preview=sdlc_preview,
-    )
-
-
-@web_bp.route("/roadmap")
-def roadmap():
-    roadmap_data = services.get_roadmap()
-    return render_template("roadmap.html", roadmap=roadmap_data)
-
-
-@web_bp.route("/sdlc")
-def sdlc():
-    stages = services.get_sdlc_stages()
-    return render_template("sdlc.html", stages=stages)
-
-
-def _render_catalogue(provider_key: str, title: str, subtitle: str, accent: str):
-    items = services.get_services_by_provider(provider_key)
-    categories = services.get_categories_for(items)
-    selected_cat = request.args.get("category", "all")
-    selected_diff = request.args.get("difficulty", "all")
-    selected_status = request.args.get("status", "all")
-    query = request.args.get("q", "")
-
-    try:
-        filtered = services.filter_services(
-            items,
-            category=selected_cat,
-            difficulty=selected_diff,
-            status=selected_status,
-            q=query,
-        )
-    except ValidationError:
-        filtered = items
-
-    return render_template(
-        "catalogue.html",
-        provider_key=provider_key,
-        page_title=title,
-        page_subtitle=subtitle,
-        accent=accent,
-        services=filtered,
-        total_unfiltered=len(items),
-        categories=categories,
-        selected_cat=selected_cat,
-        selected_diff=selected_diff,
-        selected_status=selected_status,
-        query=query,
-    )
-
-
-@web_bp.route("/azure")
-def azure():
-    return _render_catalogue(
-        "azure",
-        "Microsoft Azure AI & Cloud Automation",
-        "Verified Azure AI Foundry, Agent Service, Application, Data, and DevSecOps catalogue with retirement & Fabric guidance.",
-        "azure",
-    )
-
-
-@web_bp.route("/aws")
-def aws():
-    return _render_catalogue(
-        "aws",
-        "Amazon AWS AI & Cloud Automation",
-        "Amazon Bedrock, AgentCore, Amazon Nova, Strands Agents SDK, Kiro, Serverless, Data, and DevOps services.",
-        "aws",
-    )
-
-
-@web_bp.route("/gcp")
-def gcp():
-    return _render_catalogue(
-        "gcp",
-        "Google Cloud AI & Agentic Platform",
-        "Vertex AI, Gemini, Agent Development Kit (ADK), Agent Engine, Google Antigravity, Firebase Studio, Cloud Run, and BigQuery.",
-        "gcp",
-    )
-
-
-@web_bp.route("/ai-tools")
-def ai_tools():
-    return _render_catalogue(
-        "ai_tools",
-        "Independent AI Tools & Frameworks",
-        "AI Coding Agents, Frontend Builders, Foundation Models, Agentic Frameworks, Vector DBs, Workflow Automation, Security, and AIOps.",
-        "ai_tools",
-    )
-
-
-@web_bp.route("/service/<service_id>")
-def service_detail(service_id: str):
-    try:
-        item = services.get_service_by_id(service_id)
-    except ValidationError:
-        abort(404)
-    if item is None:
-        abort(404)
-
-    related_videos = [
-        v
-        for v in services.get_videos()
-        if item.get("video_id") and v.get("id") == item.get("video_id")
-    ]
-    return render_template(
-        "service.html",
-        service=item,
-        related_video=related_videos[0] if related_videos else None,
-    )
-
-
-@web_bp.route("/topics/<slug>")
-def topic_detail(slug: str):
-    topic = services.get_topic_by_slug(slug)
-    if topic is None:
-        abort(404)
-    all_topics = services.get_topics()
-    return render_template("topic.html", topic=topic, all_topics=all_topics)
-
-
-@web_bp.route("/future")
-def future():
-    items = services.get_future_technologies()
-    selected_maturity = request.args.get("maturity", "all")
-    if selected_maturity != "all":
-        items = [i for i in items if i.get("maturity_code", "").lower() == selected_maturity.lower()]
-    return render_template(
-        "future.html",
-        technologies=items,
-        selected_maturity=selected_maturity,
-    )
-
-
-@web_bp.route("/projects")
-def projects():
-    provider = request.args.get("provider", "all")
-    difficulty = request.args.get("difficulty", "all")
-    q = request.args.get("q", "")
-    try:
-        items = services.get_projects(provider=provider, difficulty=difficulty, q=q)
-    except ValidationError:
-        items = services.get_projects()
-    return render_template(
-        "projects.html",
-        projects=items,
-        selected_provider=provider,
-        selected_difficulty=difficulty,
-        query=q,
-    )
-
-
-@web_bp.route("/interview")
-def interview():
-    provider = request.args.get("provider", "all")
-    difficulty = request.args.get("difficulty", "all")
-    q = request.args.get("q", "")
-    try:
-        items = services.get_interview_questions(provider=provider, difficulty=difficulty, q=q)
-    except ValidationError:
-        items = services.get_interview_questions()
-    return render_template(
-        "interview.html",
-        questions=items,
-        selected_provider=provider,
-        selected_difficulty=difficulty,
-        query=q,
-    )
-
-
-@web_bp.route("/certifications")
-def certifications():
-    provider = request.args.get("provider", "all")
-    certs = services.get_certifications(provider=provider)
-    return render_template(
-        "certifications.html",
-        certifications=certs,
-        selected_provider=provider,
-    )
 
 
 @web_bp.route("/videos")
@@ -252,48 +62,68 @@ def videos():
     )
 
 
+# ---------------------------------------------------------------------------
+# Static HTML Page Serving (Mirrors Vercel CDN public/ routing for local dev & tests)
+# ---------------------------------------------------------------------------
+
+STATIC_PAGE_MAP = {
+    "/": "index.html",
+    "/roadmap": "roadmap.html",
+    "/sdlc": "sdlc.html",
+    "/azure": "azure.html",
+    "/aws": "aws.html",
+    "/gcp": "gcp.html",
+    "/ai-tools": "ai-tools.html",
+    "/future": "future.html",
+    "/projects": "projects.html",
+    "/interview": "interview.html",
+    "/certifications": "certifications.html",
+    "/comparison": "comparison.html",
+    "/quiz": "quiz.html",
+    "/glossary": "glossary.html",
+    "/reports": "reports.html",
+}
+
+
+@web_bp.route("/")
+@web_bp.route("/roadmap")
+@web_bp.route("/sdlc")
+@web_bp.route("/azure")
+@web_bp.route("/aws")
+@web_bp.route("/gcp")
+@web_bp.route("/ai-tools")
+@web_bp.route("/future")
+@web_bp.route("/projects")
+@web_bp.route("/interview")
+@web_bp.route("/certifications")
 @web_bp.route("/comparison")
-def comparison():
-    category = request.args.get("category", "all")
-    q = request.args.get("q", "")
-    all_rows = services.get_comparison()
-    categories = [r.get("category", "") for r in all_rows]
-    rows = services.get_comparison(category=category, q=q)
-    return render_template(
-        "comparison.html",
-        rows=rows,
-        categories=categories,
-        selected_category=category,
-        query=q,
-    )
-
-
 @web_bp.route("/quiz")
-def quiz():
-    quizzes = services.get_quizzes()
-    return render_template("quiz.html", quizzes=quizzes)
-
-
 @web_bp.route("/glossary")
-def glossary():
-    q = request.args.get("q", "")
-    category = request.args.get("category", "all")
-    all_terms = services.get_glossary()
-    categories = sorted({t.get("category", "") for t in all_terms if t.get("category")})
-    terms = services.get_glossary(q=q, category=category)
-    return render_template(
-        "glossary.html",
-        terms=terms,
-        categories=categories,
-        selected_category=category,
-        query=q,
-    )
-
-
 @web_bp.route("/reports")
-def reports():
-    summary = services.get_coverage_summary()
-    return render_template("reports.html", summary=summary)
+def serve_static_html_page():
+    filename = STATIC_PAGE_MAP.get(request.path)
+    if not filename or not (PUBLIC_DIR / filename).exists():
+        abort(404)
+    return send_from_directory(PUBLIC_DIR, filename)
+
+
+@web_bp.route("/service/<service_id>")
+def service_detail(service_id: str):
+    try:
+        item = services.get_service_by_id(service_id)
+    except ValidationError:
+        abort(404)
+    if item is None:
+        abort(404)
+    return send_from_directory(PUBLIC_DIR, "service.html")
+
+
+@web_bp.route("/topics/<slug>")
+def topic_detail(slug: str):
+    topic = services.get_topic_by_slug(slug)
+    if topic is None:
+        abort(404)
+    return send_from_directory(PUBLIC_DIR, "topic.html")
 
 
 # ---------------------------------------------------------------------------
@@ -308,6 +138,7 @@ def api_health():
         {
             "status": "healthy",
             "service": "AI Cloud Architecture & Automation Academy",
+            "architecture": "Static HTML/CSS/JS (public/) + Python Flask (/videos & /api/*)",
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "serverless_compatible": True,
             "counts": summary["counts"],

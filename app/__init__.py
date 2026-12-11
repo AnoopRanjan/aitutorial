@@ -1,4 +1,4 @@
-"""Flask application factory for AI Cloud Architecture & Automation Academy."""
+"""Flask application factory for the Python Video Library (/videos) & REST API (/api/*)."""
 
 from __future__ import annotations
 
@@ -12,18 +12,18 @@ NAV_GROUPS = [
     {
         "group": "Core Academy",
         "items": [
-            {"label": "Home", "endpoint": "web.home", "path": "/", "icon": "home"},
-            {"label": "Learning Roadmap", "endpoint": "web.roadmap", "path": "/roadmap", "icon": "map"},
-            {"label": "20-Stage Automated SDLC", "endpoint": "web.sdlc", "path": "/sdlc", "icon": "workflow"},
+            {"label": "Home", "path": "/", "icon": "home"},
+            {"label": "Learning Roadmap", "path": "/roadmap", "icon": "map"},
+            {"label": "20-Stage Automated SDLC", "path": "/sdlc", "icon": "workflow"},
         ],
     },
     {
         "group": "Cloud & AI Catalogues",
         "items": [
-            {"label": "Microsoft Azure AI", "endpoint": "web.azure", "path": "/azure", "icon": "cloud", "badge": "azure"},
-            {"label": "Amazon AWS AI", "endpoint": "web.aws", "path": "/aws", "icon": "cloud", "badge": "aws"},
-            {"label": "Google Cloud AI", "endpoint": "web.gcp", "path": "/gcp", "icon": "cloud", "badge": "gcp"},
-            {"label": "Independent AI Tools", "endpoint": "web.ai_tools", "path": "/ai-tools", "icon": "cpu", "badge": "ai_tools"},
+            {"label": "Microsoft Azure AI", "path": "/azure", "icon": "cloud", "badge": "azure"},
+            {"label": "Amazon AWS AI", "path": "/aws", "icon": "cloud", "badge": "aws"},
+            {"label": "Google Cloud AI", "path": "/gcp", "icon": "cloud", "badge": "gcp"},
+            {"label": "Independent AI Tools", "path": "/ai-tools", "icon": "cpu", "badge": "ai_tools"},
         ],
     },
     {
@@ -46,20 +46,20 @@ NAV_GROUPS = [
             {"label": "Cloud Deployment", "path": "/topics/cloud-deployment", "icon": "rocket"},
             {"label": "Monitoring and AIOps", "path": "/topics/monitoring-and-aiops", "icon": "activity"},
             {"label": "Multi-Cloud Architecture", "path": "/topics/multi-cloud-architecture", "icon": "network"},
-            {"label": "Future Technologies", "endpoint": "web.future", "path": "/future", "icon": "compass"},
+            {"label": "Future Technologies", "path": "/future", "icon": "compass"},
         ],
     },
     {
         "group": "Practice, Certs & Reference",
         "items": [
-            {"label": "Real-World Projects", "endpoint": "web.projects", "path": "/projects", "icon": "folder-git"},
-            {"label": "Interview Preparation", "endpoint": "web.interview", "path": "/interview", "icon": "message-square"},
-            {"label": "Certification Roadmap", "endpoint": "web.certifications", "path": "/certifications", "icon": "award"},
-            {"label": "Official Video Library", "endpoint": "web.videos", "path": "/videos", "icon": "play-circle"},
-            {"label": "Cloud Service Comparison", "endpoint": "web.comparison", "path": "/comparison", "icon": "columns"},
-            {"label": "Quizzes & Assessments", "endpoint": "web.quiz", "path": "/quiz", "icon": "help-circle"},
-            {"label": "Glossary", "endpoint": "web.glossary", "path": "/glossary", "icon": "book-open"},
-            {"label": "Verification & Readiness", "endpoint": "web.reports", "path": "/reports", "icon": "file-check"},
+            {"label": "Real-World Projects", "path": "/projects", "icon": "folder-git"},
+            {"label": "Interview Preparation", "path": "/interview", "icon": "message-square"},
+            {"label": "Certification Roadmap", "path": "/certifications", "icon": "award"},
+            {"label": "Official Video Library", "path": "/videos", "icon": "play-circle"},
+            {"label": "Cloud Service Comparison", "path": "/comparison", "icon": "columns"},
+            {"label": "Quizzes & Assessments", "path": "/quiz", "icon": "help-circle"},
+            {"label": "Glossary", "path": "/glossary", "icon": "book-open"},
+            {"label": "Verification & Readiness", "path": "/reports", "icon": "file-check"},
         ],
     },
 ]
@@ -70,7 +70,8 @@ def create_app() -> Flask:
     app = Flask(
         __name__,
         template_folder=str(ROOT_DIR / "templates"),
-        static_folder=str(ROOT_DIR / "static"),
+        static_folder=str(ROOT_DIR / "public"),
+        static_url_path="",
     )
     app.config["JSON_SORT_KEYS"] = False
 
@@ -111,7 +112,7 @@ def create_app() -> Flask:
                 "form-action 'self';"
             ),
         )
-        if request.path.startswith("/static/"):
+        if request.path.startswith(("/css/", "/js/", "/images/", "/data/")):
             response.headers.setdefault("Cache-Control", "public, max-age=3600")
         return response
 

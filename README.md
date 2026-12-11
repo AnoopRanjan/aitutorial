@@ -34,34 +34,37 @@ Every module pairs **beginner-friendly explanations** with **enterprise solution
 flowchart LR
   Learner["Learner / Architect (Browser UI)"]
   LocalStore[("Browser localStorage (Theme, Bookmarks, Progress, Quiz Scores)")]
-  VercelApp["AI Cloud Academy (Vercel Serverless Flask App)"]
-  StudyData[("Bundled JSON Study Store (data/*.json)")]
+  EdgeStatic["Vercel Edge CDN (Static HTML5, CSS3, ES6+ & JSON in public/)"]
+  PythonApp["Python Flask Serverless (/videos Page & /api/* Endpoints via api/index.py)"]
   YouTube["YouTube No-Cookie Embeds & Official Vendor Docs"]
 
-  Learner -->|"HTTPS GET / POST Requests (Search, Filters, Quiz Answers)"| VercelApp
-  VercelApp -->|"HTML5 / Jinja2 Views, JSON APIs & CSP Headers"| Learner
+  Learner -->|"Page Requests (Home, Azure, AWS, GCP, SDLC, Projects, etc.)"| EdgeStatic
+  EdgeStatic -->|"Static HTML/CSS/JS + JSON Study Data"| Learner
+  Learner -->|"HTTPS GET /videos & /api/* Requests"| PythonApp
+  PythonApp -->|"Jinja2 /videos View & JSON API Responses"| Learner
   Learner <-->|"Persist Theme, Bookmarks & 100-hr Progress"| LocalStore
-  StudyData -->|"Read-Only Cached JSON Load (lru_cache)"| VercelApp
-  VercelApp -->|"Lazy-Loaded Embed URLs & Doc Links"| YouTube
+  PythonApp -->|"Lazy-Loaded Embed URLs & Official Channels"| YouTube
 ```
 
-### 2. Level 1 Application DFD — Serverless Request, Validation & Grading Flow
+### 2. Level 1 Application DFD — Hybrid Static CDN + Python Video/API Flow
 
 ```mermaid
 flowchart TD
-  Client["Browser Client (Light/Dark UI + ES6+ Scripts)"] --> Edge["Vercel Edge & vercel.json Rewrites"]
-  Edge --> WSGI["api/index.py (WSGI Entrypoint)"]
-  WSGI --> Router["app/routes.py (25+ Web Routes & /api/* Blueprint)"]
+  Client["Browser Client (Light/Dark UI + ES6+ Scripts)"] --> Edge["Vercel Edge Router (vercel.json)"]
+  Edge -->|"All Tutorial & Catalogue Pages + CSS/JS/JSON"| PublicDir["public/ (Static HTML5, CSS3, ES6+ pages.js, data/*.json)"]
+  Edge -->|"/videos & /api/*"| WSGI["api/index.py (Python Flask WSGI)"]
 
-  Router -->|"Page Render"| Templates["Jinja2 Templates + Static Assets (CSS/JS/SVG)"]
-  Router -->|"API Query / Quiz Payload"| Validator["Server-Side Input Validation (Services & Bounds)"]
+  WSGI --> Router["app/routes.py (/videos + /api/* Blueprint)"]
+  Router -->|"/videos"| VideoTmpl["templates/videos.html (Jinja2 + youtube-nocookie.com)"]
+  Router -->|"/api/*"| Validator["Server-Side Input Validation (Bounds & Formats)"]
 
-  Validator -->|"Invalid Input"| Err400["HTTP 400 / 404 JSON or Error Page"]
+  Validator -->|"Invalid Input"| Err400["HTTP 400 / 404 JSON"]
   Validator -->|"Valid Query"| ServiceLayer["app/services.py (Filter, Search, Paginate, Grade)"]
-  ServiceLayer <-->|"Stateless Read"| DataJSON[("15 JSON Files (319 Services, 20 SDLC, 18 Projects)")]
+  ServiceLayer <-->|"Stateless Read"| DataJSON[("public/data/*.json (15 Minified JSON Files)")]
 
   ServiceLayer -->|"POST /api/quiz/submit Result"| QuizResp["Graded Score & Explanations JSON"]
-  Templates -->|"Response + CSP & Security Headers"| Client
+  PublicDir -->|"Client-Side Rendering"| Client
+  VideoTmpl -->|"CSP & Security Headers"| Client
   QuizResp -->|"Saved Locally in localStorage"| Client
 ```
 
@@ -106,13 +109,20 @@ ai-cloud-academy/
 │   └── index.py                # Vercel WSGI entrypoint exposing `app`
 ├── app/
 │   ├── __init__.py             # Flask factory, CSP/security headers, 404/500 handlers
-│   ├── routes.py               # Web page routes + REST API blueprint
+│   ├── routes.py               # Python /videos page + /api/* REST blueprint
 │   └── services.py             # Stateless JSON loader, filtering, pagination, grading
-├── data/                       # 15 structured JSON study files
+├── public/                     # Vercel Edge Static Site (HTML5, CSS3, ES6+, Minified JSON)
+│   ├── index.html, azure.html, aws.html, gcp.html, ai-tools.html, ...
+│   ├── css/style.css
+│   ├── js/{app,progress,search,quiz,pages}.js
+│   ├── images/favicon.svg
+│   └── data/*.json
+├── templates/                  # Python Jinja2 templates ONLY for /videos & errors
+│   ├── base.html
+│   ├── videos.html
+│   └── errors/{404,500}.html
 ├── docs/                       # Content verification & deployment readiness reports
-├── scripts/                    # Data builders + validate_content.py & validate_links.py
-├── static/                     # CSS, ES6+ JS (app, search, progress, quiz), SVG icon
-├── templates/                  # Jinja2 HTML templates + custom 404/500 pages
+├── scripts/                    # Builders + validate_content.py, validate_links.py, live_smoke_test.py
 ├── tests/                      # Pytest route, API, and schema integrity suites
 ├── .github/workflows/ci.yml    # GitHub Actions CI pipeline
 ├── .vercelignore               # Excludes tests/docs/cache from Lambda bundle

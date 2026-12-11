@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="{% block meta_description %}{{ app_tagline }} — Comprehensive AI Cloud Architecture & Automation study platform covering Azure, AWS, GCP, Independent AI, and the 20-stage automated SDLC.{% endblock %}" />
   <title>{% block title %}{{ app_name }}{% endblock %}</title>
-  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
-  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
-  <script src="{{ url_for('static', filename='js/progress.js') }}" defer></script>
-  <script src="{{ url_for('static', filename='js/search.js') }}" defer></script>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/app.js" defer></script>
+  <script src="/js/progress.js" defer></script>
+  <script src="/js/search.js" defer></script>
   {% block head_extra %}{% endblock %}
 </head>
 <body>
@@ -17,8 +17,8 @@
   <div class="app-shell">
     <aside class="sidebar" id="academy-sidebar" aria-label="Primary Navigation">
       <div class="sidebar-header">
-        <a href="{{ url_for('web.home') }}" class="brand-link">
-          <img src="{{ url_for('static', filename='images/favicon.svg') }}" alt="" class="brand-logo" />
+        <a href="/" class="brand-link">
+          <img src="/images/favicon.svg" alt="" class="brand-logo" />
           <span>AI Cloud Academy</span>
         </a>
       </div>
@@ -78,9 +78,9 @@
           <strong>{{ app_name }}</strong> — {{ app_tagline }}
         </div>
         <div style="display:flex;gap:1rem;flex-wrap:wrap;">
-          <a href="{{ url_for('web.sdlc') }}">20-Stage SDLC</a>
-          <a href="{{ url_for('web.comparison') }}">Multi-Cloud Comparison</a>
-          <a href="{{ url_for('web.reports') }}">Verification &amp; Readiness</a>
+          <a href="/sdlc">20-Stage SDLC</a>
+          <a href="/comparison">Multi-Cloud Comparison</a>
+          <a href="/reports">Verification &amp; Readiness</a>
           <a href="/api/health">REST API Health</a>
         </div>
       </footer>

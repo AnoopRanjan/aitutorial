@@ -37,7 +37,7 @@ def check_video(yid: str) -> dict:
 
 
 def main() -> None:
-    videos = json.loads((ROOT_DIR / "data" / "videos.json").read_text(encoding="utf-8"))
+    videos = json.loads((ROOT_DIR / "public" / "data" / "videos.json").read_text(encoding="utf-8"))
     for v in videos:
         yid = v.get("youtube_id")
         if not yid:

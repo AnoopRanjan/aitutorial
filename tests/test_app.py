@@ -30,7 +30,11 @@ def test_all_navigation_pages_return_200_and_light_theme(client):
 def test_service_detail_and_404_pages(client):
     resp = client.get("/service/azure-microsoft-foundry-azure-ai-foundry")
     assert resp.status_code == 200
-    assert "Microsoft Foundry" in resp.get_data(as_text=True)
+    assert 'data-page="service"' in resp.get_data(as_text=True)
+
+    api_detail = client.get("/api/service/azure-microsoft-foundry-azure-ai-foundry")
+    assert api_detail.status_code == 200
+    assert "Microsoft Foundry" in api_detail.get_json()["name"]
 
     not_found = client.get("/service/nonexistent-service-id")
     assert not_found.status_code == 404

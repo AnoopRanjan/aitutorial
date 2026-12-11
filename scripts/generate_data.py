@@ -32,12 +32,11 @@ from scripts.data_builders.build_sdlc_and_topics import (  # noqa: E402
 
 
 def write_json(filename: str, payload: object) -> None:
-    out_dir = ROOT_DIR / "data"
+    out_dir = ROOT_DIR / "public" / "data"
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / filename
     with target.open("w", encoding="utf-8") as handle:
-        json.dump(payload, handle, indent=2, ensure_ascii=False)
-        handle.write("\n")
+        json.dump(payload, handle, separators=(",", ":"), ensure_ascii=False)
 
 
 def main() -> None:
