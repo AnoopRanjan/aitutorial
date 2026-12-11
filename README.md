@@ -41,7 +41,9 @@ ai-cloud-academy/
 ├── templates/                  # Jinja2 HTML templates + custom 404/500 pages
 ├── tests/                      # Pytest route, API, and schema integrity suites
 ├── .github/workflows/ci.yml    # GitHub Actions CI pipeline
-├── pyproject.toml
+├── .vercelignore               # Excludes tests/docs/cache from Lambda bundle
+├── pytest.ini
+├── ruff.toml
 ├── requirements.txt
 └── vercel.json
 ```
