@@ -1,0 +1,604 @@
+[
+  {
+    "id": "project-01",
+    "number": 1,
+    "title": "AI-Generated Full-Stack Python Web Application",
+    "clouds": [
+      "Azure",
+      "AWS",
+      "GCP"
+    ],
+    "difficulty": "beginner",
+    "stack": [
+      "Python 3.12",
+      "Flask",
+      "HTML5/CSS3",
+      "GitHub Copilot",
+      "Pytest"
+    ],
+    "summary": "Scaffold and ship a responsive Flask educational portal using AI spec-driven workflows, Pytest, and Vercel serverless routing.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with Python 3.12, Flask, HTML5/CSS3",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"Python 3.12 + Flask\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for AI-Generated Full-Stack Python Web Application.",
+      "Configure core components (Python 3.12, Flask, HTML5/CSS3) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 1: AI-Generated Full-Stack Python Web Application\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'AI-Generated Full-Stack Python Web Application', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/"
+  },
+  {
+    "id": "project-02",
+    "number": 2,
+    "title": "Azure-Based Enterprise RAG Chatbot",
+    "clouds": [
+      "Azure"
+    ],
+    "difficulty": "intermediate",
+    "stack": [
+      "Microsoft Foundry",
+      "Azure OpenAI",
+      "Azure AI Search",
+      "Azure AI Content Safety",
+      "Entra ID"
+    ],
+    "summary": "Build a security-trimmed corporate knowledge assistant indexing SharePoint/Blob PDFs with hybrid vector + semantic search.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with Microsoft Foundry, Azure OpenAI, Azure AI Search",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"Microsoft Foundry + Azure OpenAI\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for Azure-Based Enterprise RAG Chatbot.",
+      "Configure core components (Microsoft Foundry, Azure OpenAI, Azure AI Search) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 2: Azure-Based Enterprise RAG Chatbot\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'Azure-Based Enterprise RAG Chatbot', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/"
+  },
+  {
+    "id": "project-03",
+    "number": 3,
+    "title": "Amazon Bedrock Customer Support Assistant",
+    "clouds": [
+      "AWS"
+    ],
+    "difficulty": "intermediate",
+    "stack": [
+      "Amazon Bedrock",
+      "Amazon Nova",
+      "Bedrock Knowledge Bases",
+      "Bedrock Guardrails",
+      "AWS Lambda"
+    ],
+    "summary": "Create an automated support triage bot grounding replies in S3 product manuals with PII masking and Lambda ticket lookups.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with Amazon Bedrock, Amazon Nova, Bedrock Knowledge Bases",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"Amazon Bedrock + Amazon Nova\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for Amazon Bedrock Customer Support Assistant.",
+      "Configure core components (Amazon Bedrock, Amazon Nova, Bedrock Knowledge Bases) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 3: Amazon Bedrock Customer Support Assistant\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'Amazon Bedrock Customer Support Assistant', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://docs.aws.amazon.com/solutions/"
+  },
+  {
+    "id": "project-04",
+    "number": 4,
+    "title": "Google Gemini and Vertex AI Intelligent Assistant",
+    "clouds": [
+      "GCP"
+    ],
+    "difficulty": "intermediate",
+    "stack": [
+      "Vertex AI",
+      "Gemini API",
+      "Vertex AI Search",
+      "Cloud Run",
+      "Cloud IAM"
+    ],
+    "summary": "Deploy a multimodal Gemini assistant on serverless Cloud Run processing user queries, PDFs, and structured JSON actions.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with Vertex AI, Gemini API, Vertex AI Search",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"Vertex AI + Gemini API\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for Google Gemini and Vertex AI Intelligent Assistant.",
+      "Configure core components (Vertex AI, Gemini API, Vertex AI Search) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 4: Google Gemini and Vertex AI Intelligent Assistant\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'Google Gemini and Vertex AI Intelligent Assistant', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://cloud.google.com/architecture/ai-ml"
+  },
+  {
+    "id": "project-05",
+    "number": 5,
+    "title": "Multi-Cloud AI Chatbot",
+    "clouds": [
+      "Azure",
+      "AWS",
+      "GCP"
+    ],
+    "difficulty": "advanced",
+    "stack": [
+      "Azure OpenAI",
+      "Amazon Bedrock",
+      "Vertex AI",
+      "OpenTelemetry",
+      "Terraform"
+    ],
+    "summary": "Architect a provider-agnostic Python chat gateway routing between Azure, AWS, and GCP with automatic health-based failover.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with Azure OpenAI, Amazon Bedrock, Vertex AI",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"Azure OpenAI + Amazon Bedrock\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for Multi-Cloud AI Chatbot.",
+      "Configure core components (Azure OpenAI, Amazon Bedrock, Vertex AI) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 5: Multi-Cloud AI Chatbot\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'Multi-Cloud AI Chatbot', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/"
+  },
+  {
+    "id": "project-06",
+    "number": 6,
+    "title": "AI-Powered Document Processing Application",
+    "clouds": [
+      "Azure",
+      "AWS",
+      "GCP"
+    ],
+    "difficulty": "intermediate",
+    "stack": [
+      "Azure AI Document Intelligence",
+      "Amazon Textract",
+      "Document AI",
+      "Python",
+      "PostgreSQL"
+    ],
+    "summary": "Automate invoice and contract extraction pipelines turning scanned PDFs into validated relational database records.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with Azure AI Document Intelligence, Amazon Textract, Document AI",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"Azure AI Document Intelligence + Amazon Textract\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for AI-Powered Document Processing Application.",
+      "Configure core components (Azure AI Document Intelligence, Amazon Textract, Document AI) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 6: AI-Powered Document Processing Application\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'AI-Powered Document Processing Application', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/"
+  },
+  {
+    "id": "project-07",
+    "number": 7,
+    "title": "Agentic AI Software Development Workflow",
+    "clouds": [
+      "GCP",
+      "Azure"
+    ],
+    "difficulty": "advanced",
+    "stack": [
+      "LangGraph",
+      "MCP",
+      "GitHub Actions",
+      "Pytest",
+      "Claude Code"
+    ],
+    "summary": "Orchestrate a multi-step coding workflow (Spec -> Code -> Pytest -> Review) with mandatory human PR approval.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with LangGraph, MCP, GitHub Actions",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"LangGraph + MCP\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for Agentic AI Software Development Workflow.",
+      "Configure core components (LangGraph, MCP, GitHub Actions) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 7: Agentic AI Software Development Workflow\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'Agentic AI Software Development Workflow', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://cloud.google.com/architecture/ai-ml"
+  },
+  {
+    "id": "project-08",
+    "number": 8,
+    "title": "AI-Generated CI/CD Pipeline",
+    "clouds": [
+      "Azure",
+      "AWS"
+    ],
+    "difficulty": "intermediate",
+    "stack": [
+      "GitHub Actions",
+      "Ruff",
+      "Pytest",
+      "pip-audit",
+      "Vercel"
+    ],
+    "summary": "Design an automated GitHub Actions pipeline with linting, JSON validation, vulnerability scanning, and PR preview deployments.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with GitHub Actions, Ruff, Pytest",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"GitHub Actions + Ruff\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for AI-Generated CI/CD Pipeline.",
+      "Configure core components (GitHub Actions, Ruff, Pytest) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 8: AI-Generated CI/CD Pipeline\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'AI-Generated CI/CD Pipeline', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/"
+  },
+  {
+    "id": "project-09",
+    "number": 9,
+    "title": "Automated Cloud Infrastructure Using Terraform",
+    "clouds": [
+      "AWS",
+      "Azure",
+      "GCP"
+    ],
+    "difficulty": "intermediate",
+    "stack": [
+      "Terraform",
+      "OpenTofu",
+      "OIDC",
+      "S3 / Blob / GCS"
+    ],
+    "summary": "Provision encrypted storage, private networks, and serverless compute reproducibly using modular Terraform with manual plan gates.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with Terraform, OpenTofu, OIDC",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"Terraform + OpenTofu\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for Automated Cloud Infrastructure Using Terraform.",
+      "Configure core components (Terraform, OpenTofu, OIDC) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 9: Automated Cloud Infrastructure Using Terraform\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'Automated Cloud Infrastructure Using Terraform', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://docs.aws.amazon.com/solutions/"
+  },
+  {
+    "id": "project-10",
+    "number": 10,
+    "title": "AI-Powered Application Modernization",
+    "clouds": [
+      "Azure",
+      "AWS"
+    ],
+    "difficulty": "advanced",
+    "stack": [
+      "Amazon Q Developer",
+      "GitHub Copilot",
+      "Docker",
+      "PostgreSQL"
+    ],
+    "summary": "Refactor a legacy monolithic service into containerized Python/REST microservices with automated regression tests.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with Amazon Q Developer, GitHub Copilot, Docker",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"Amazon Q Developer + GitHub Copilot\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for AI-Powered Application Modernization.",
+      "Configure core components (Amazon Q Developer, GitHub Copilot, Docker) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 10: AI-Powered Application Modernization\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'AI-Powered Application Modernization', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/"
+  },
+  {
+    "id": "project-11",
+    "number": 11,
+    "title": "Intelligent DevOps Incident Management",
+    "clouds": [
+      "Azure",
+      "GCP"
+    ],
+    "difficulty": "advanced",
+    "stack": [
+      "OpenTelemetry",
+      "Azure Monitor",
+      "Gemini Cloud Assist",
+      "PagerDuty / Runbooks"
+    ],
+    "summary": "Correlate production 5xx spikes, trace IDs, and recent commits to draft root-cause briefs and human-approved rollback plans.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with OpenTelemetry, Azure Monitor, Gemini Cloud Assist",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"OpenTelemetry + Azure Monitor\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for Intelligent DevOps Incident Management.",
+      "Configure core components (OpenTelemetry, Azure Monitor, Gemini Cloud Assist) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 11: Intelligent DevOps Incident Management\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'Intelligent DevOps Incident Management', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/"
+  },
+  {
+    "id": "project-12",
+    "number": 12,
+    "title": "AI-Based Code Review and Security Scanning",
+    "clouds": [
+      "Azure",
+      "AWS"
+    ],
+    "difficulty": "intermediate",
+    "stack": [
+      "GitHub CodeQL",
+      "Trivy",
+      "Snyk",
+      "Garak",
+      "Promptfoo"
+    ],
+    "summary": "Combine SAST, dependency audits, container scanning, and LLM prompt red-teaming on every pull request.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with GitHub CodeQL, Trivy, Snyk",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"GitHub CodeQL + Trivy\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for AI-Based Code Review and Security Scanning.",
+      "Configure core components (GitHub CodeQL, Trivy, Snyk) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 12: AI-Based Code Review and Security Scanning\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'AI-Based Code Review and Security Scanning', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/"
+  },
+  {
+    "id": "project-13",
+    "number": 13,
+    "title": "Autonomous Testing Using Playwright",
+    "clouds": [
+      "Azure",
+      "GCP"
+    ],
+    "difficulty": "intermediate",
+    "stack": [
+      "Playwright",
+      "Pytest",
+      "GitHub Actions"
+    ],
+    "summary": "Verify responsive UI layouts, theme toggles, global search, and quiz scoring end-to-end in headless Chromium.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with Playwright, Pytest, GitHub Actions",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"Playwright + Pytest\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for Autonomous Testing Using Playwright.",
+      "Configure core components (Playwright, Pytest, GitHub Actions) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 13: Autonomous Testing Using Playwright\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'Autonomous Testing Using Playwright', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/"
+  },
+  {
+    "id": "project-14",
+    "number": 14,
+    "title": "MCP-Enabled Enterprise AI Assistant",
+    "clouds": [
+      "AWS",
+      "Azure"
+    ],
+    "difficulty": "advanced",
+    "stack": [
+      "Model Context Protocol (MCP)",
+      "Pydantic AI",
+      "PostgreSQL"
+    ],
+    "summary": "Expose read-only enterprise analytics and ticketing APIs via a standardized MCP server consumed safely by multiple AI clients.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with Model Context Protocol (MCP), Pydantic AI, PostgreSQL",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"Model Context Protocol (MCP) + Pydantic AI\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for MCP-Enabled Enterprise AI Assistant.",
+      "Configure core components (Model Context Protocol (MCP), Pydantic AI, PostgreSQL) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 14: MCP-Enabled Enterprise AI Assistant\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'MCP-Enabled Enterprise AI Assistant', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://docs.aws.amazon.com/solutions/"
+  },
+  {
+    "id": "project-15",
+    "number": 15,
+    "title": "Multi-Agent Application Development Team",
+    "clouds": [
+      "GCP",
+      "AWS"
+    ],
+    "difficulty": "advanced",
+    "stack": [
+      "Microsoft Agent Framework",
+      "Google ADK",
+      "CrewAI",
+      "A2A"
+    ],
+    "summary": "Coordinate Architect, Developer, QA, and Security Reviewer agents collaborating via structured artifacts and human checkpoints.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with Microsoft Agent Framework, Google ADK, CrewAI",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"Microsoft Agent Framework + Google ADK\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for Multi-Agent Application Development Team.",
+      "Configure core components (Microsoft Agent Framework, Google ADK, CrewAI) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 15: Multi-Agent Application Development Team\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'Multi-Agent Application Development Team', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://cloud.google.com/architecture/ai-ml"
+  },
+  {
+    "id": "project-16",
+    "number": 16,
+    "title": "Python Web Application Deployment on Vercel",
+    "clouds": [
+      "GCP",
+      "Azure"
+    ],
+    "difficulty": "beginner",
+    "stack": [
+      "Python 3.12",
+      "Flask",
+      "Vercel",
+      "vercel.json"
+    ],
+    "summary": "Package a stateless Flask + Jinja2 application using `api/index.py` and `vercel.json` rewrites for zero-config preview deploys.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with Python 3.12, Flask, Vercel",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"Python 3.12 + Flask\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for Python Web Application Deployment on Vercel.",
+      "Configure core components (Python 3.12, Flask, Vercel) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 16: Python Web Application Deployment on Vercel\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'Python Web Application Deployment on Vercel', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://cloud.google.com/architecture/ai-ml"
+  },
+  {
+    "id": "project-17",
+    "number": 17,
+    "title": ".NET Enterprise Application Modernization with AI",
+    "clouds": [
+      "Azure"
+    ],
+    "difficulty": "advanced",
+    "stack": [
+      "C# / .NET 8",
+      "Semantic Kernel",
+      "Azure App Service",
+      "Azure SQL"
+    ],
+    "summary": "Upgrade legacy .NET Framework APIs to .NET 8 with Entra ID authentication and Semantic Kernel AI summarization.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with C# / .NET 8, Semantic Kernel, Azure App Service",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"C# / .NET 8 + Semantic Kernel\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for .NET Enterprise Application Modernization with AI.",
+      "Configure core components (C# / .NET 8, Semantic Kernel, Azure App Service) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 17: .NET Enterprise Application Modernization with AI\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': '.NET Enterprise Application Modernization with AI', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/"
+  },
+  {
+    "id": "project-18",
+    "number": 18,
+    "title": "Enterprise AI Architecture with Human-in-the-Loop Approvals",
+    "clouds": [
+      "Azure",
+      "AWS",
+      "GCP"
+    ],
+    "difficulty": "advanced",
+    "stack": [
+      "LangGraph",
+      "AWS Step Functions",
+      "Azure Logic Apps",
+      "Temporal"
+    ],
+    "summary": "Implement durable pause-and-resume approval workflows guarding destructive database changes, IAM updates, and production releases.",
+    "prerequisites": [
+      "Python 3.12+ and Git installed locally",
+      "Familiarity with LangGraph, AWS Step Functions, Azure Logic Apps",
+      "Sandbox or free-tier cloud credentials (optional for local mock runs)"
+    ],
+    "architecture_diagram": "flowchart LR\n  User[\"Developer / End User\"] --> Edge[\"HTTPS Edge & Auth\"]\n  Edge --> App[\"LangGraph + AWS Step Functions\"]\n  App --> Gate{\"Human Approval Gate\"}\n  Gate --> Obs[\"Telemetry & Audit Logs\"]",
+    "implementation_steps": [
+      "Create a clean Git repository branch and define requirements + architecture diagram for Enterprise AI Architecture with Human-in-the-Loop Approvals.",
+      "Configure core components (LangGraph, AWS Step Functions, Azure Logic Apps) using environment variables and least-privilege identity.",
+      "Write automated Pytest/Playwright verification checks and run security scans (`pip-audit`, lint).",
+      "Deploy to a staging/preview environment and enforce human sign-off before production promotion."
+    ],
+    "code_example": "# Reference starter for Project 18: Enterprise AI Architecture with Human-in-the-Loop Approvals\ndef execute_stage(payload: dict, human_approved: bool = False) -> dict:\n    if payload.get('requires_approval') and not human_approved:\n        return {'status': 'pending_human_approval'}\n    return {'project': 'Enterprise AI Architecture with Human-in-the-Loop Approvals', 'status': 'verified'}",
+    "deployment_instructions": "Validate locally with `pytest`, preview on Vercel or cloud staging via PR workflow, and promote only after automated checks and human review pass.",
+    "cost_considerations": "Use serverless scale-to-zero tiers, prompt caching, and small/flash models for routing; set monthly cloud budget alerts before enabling production traffic.",
+    "official_resource_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/"
+  }
+]

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Interview Preparation — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="hero-card" style="padding:1.65rem 1.85rem;">
+  <div class="badge-row" style="margin-bottom:0.6rem;">
+    <span class="badge badge-ai_tools">Solution Architect &amp; AI Engineer</span>
+    <span class="badge badge-neutral">{{ questions|length }} Questions</span>
+  </div>
+  <h1 class="hero-title" style="font-size:1.85rem;">AI &amp; Cloud Architecture Interview Preparation</h1>
+  <p class="hero-subtitle" style="margin-bottom:0;">
+    Scenario-driven questions with beginner-friendly core concepts and enterprise architecture answers across Azure, AWS, GCP, Agentic AI, RAG, and DevSecOps.
+  </p>
+</section>
+
+<form class="filter-bar" method="get">
+  <input type="search" name="q" value="{{ query }}" class="filter-input" placeholder="Search interview topics or keywords..." aria-label="Search interview questions" />
+  <select name="provider" class="filter-select" aria-label="Provider filter">
+    <option value="all" {% if selected_provider == 'all' %}selected{% endif %}>All Providers</option>
+    <option value="azure" {% if selected_provider == 'azure' %}selected{% endif %}>Microsoft Azure</option>
+    <option value="aws" {% if selected_provider == 'aws' %}selected{% endif %}>Amazon AWS</option>
+    <option value="gcp" {% if selected_provider == 'gcp' %}selected{% endif %}>Google Cloud</option>
+    <option value="ai_tools" {% if selected_provider == 'ai_tools' %}selected{% endif %}>Architecture &amp; AI</option>
+  </select>
+  <select name="difficulty" class="filter-select" aria-label="Difficulty filter">
+    <option value="all" {% if selected_difficulty == 'all' %}selected{% endif %}>All Levels</option>
+    <option value="beginner" {% if selected_difficulty == 'beginner' %}selected{% endif %}>Beginner</option>
+    <option value="intermediate" {% if selected_difficulty == 'intermediate' %}selected{% endif %}>Intermediate</option>
+    <option value="advanced" {% if selected_difficulty == 'advanced' %}selected{% endif %}>Advanced</option>
+  </select>
+  <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+  <a href="{{ url_for('web.interview') }}" class="btn btn-outline btn-sm">Reset</a>
+</form>
+
+<div style="display:flex;flex-direction:column;gap:0.9rem;">
+  {% for q in questions %}
+  <article class="card">
+    <div class="badge-row" style="margin-bottom:0.45rem;">
+      <span class="badge badge-{{ q.provider }}">{{ q.provider_label }}</span>
+      <span class="badge badge-neutral">{{ q.topic }}</span>
+      <span class="badge badge-neutral">{{ q.difficulty|capitalize }}</span>
+    </div>
+    <h2 style="margin:0 0 0.5rem;font-size:1.05rem;">{{ q.question }}</h2>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:var(--primary);">Show Model Answer &amp; Architecture Notes</summary>
+      <p style="margin:0.65rem 0 0;color:var(--text-secondary);">{{ q.answer }}</p>
+    </details>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

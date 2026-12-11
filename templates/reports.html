@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Verification &amp; Deployment Readiness — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="hero-card" style="padding:1.65rem 1.85rem;">
+  <div class="badge-row" style="margin-bottom:0.6rem;">
+    <span class="badge badge-ga">Live JSON Audit</span>
+    <span class="badge badge-azure">Vercel Serverless Ready</span>
+  </div>
+  <h1 class="hero-title" style="font-size:1.85rem;">Content Coverage &amp; Deployment Readiness Report</h1>
+  <p class="hero-subtitle" style="margin-bottom:0;">
+    Live metrics calculated directly from the structured JSON study repository, showing verified services, availability statuses, embeddable vs fallback videos, and serverless compliance.
+  </p>
+</section>
+
+<div class="grid grid-4" style="margin-bottom:1.5rem;">
+  <div class="card card-azure">
+    <div class="stat-label">Azure Services</div>
+    <div class="stat-value">{{ summary.counts.azure }}</div>
+  </div>
+  <div class="card card-aws">
+    <div class="stat-label">AWS Services</div>
+    <div class="stat-value">{{ summary.counts.aws }}</div>
+  </div>
+  <div class="card card-gcp">
+    <div class="stat-label">GCP Services</div>
+    <div class="stat-value">{{ summary.counts.gcp }}</div>
+  </div>
+  <div class="card card-ai_tools">
+    <div class="stat-label">Independent AI Tools</div>
+    <div class="stat-value">{{ summary.counts.ai_tools }}</div>
+  </div>
+</div>
+
+<div class="grid grid-2" style="margin-bottom:1.5rem;">
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.1rem;">Module &amp; Curriculum Completeness</h2>
+    <ul style="margin:0;padding-left:1.2rem;">
+      <li>Total Catalogued Technologies: <strong>{{ summary.counts.total_services }}</strong></li>
+      <li>Automated SDLC Stages: <strong>{{ summary.counts.sdlc_stages }}</strong></li>
+      <li>SDLC Engineering Topic Modules: <strong>{{ summary.counts.topic_modules }}</strong></li>
+      <li>Real-World Projects: <strong>{{ summary.counts.projects }}</strong></li>
+      <li>Future Technologies Evaluated: <strong>{{ summary.counts.future_technologies }}</strong></li>
+      <li>Multi-Cloud Comparison Categories: <strong>{{ summary.counts.comparison_categories }}</strong></li>
+      <li>Learning Roadmap Total Hours: <strong>{{ summary.counts.roadmap_hours }}</strong></li>
+      <li>Certifications: <strong>{{ summary.counts.certifications }}</strong> • Interview Q&amp;A: <strong>{{ summary.counts.interview_questions }}</strong> • Glossary: <strong>{{ summary.counts.glossary_terms }}</strong> • Quizzes: <strong>{{ summary.counts.quizzes }}</strong></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.1rem;">Product Availability &amp; Video Verification</h2>
+    <ul style="margin:0 0 0.85rem;padding-left:1.2rem;">
+      <li>Generally Available (GA): <strong>{{ summary.status_breakdown.ga }}</strong></li>
+      <li>Preview / Early Rollout: <strong>{{ summary.status_breakdown.preview }}</strong></li>
+      <li>Deprecated: <strong>{{ summary.status_breakdown.deprecated }}</strong></li>
+      <li>Retired / Shut Down: <strong>{{ summary.status_breakdown.retired }}</strong></li>
+    </ul>
+    <p style="margin:0;font-size:0.9rem;">
+      <strong>Verified Embeddable Videos:</strong> {{ summary.counts.videos_verified_embeddable }} / {{ summary.counts.videos_total }}
+      ({{ summary.counts.videos_fallback_docs_only }} marked unavailable for direct embed with official channel/docs links).
+    </p>
+  </section>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0;font-size:1.1rem;">Official Channel / Docs Fallback Entries (No Fabricated Video IDs)</h2>
+  {% if summary.unverified_videos|length == 0 %}
+  <p style="margin:0;">All video library entries have verified embeddable YouTube IDs.</p>
+  {% else %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Entry</th>
+          <th>Channel</th>
+          <th>Fallback Official Resource</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for v in summary.unverified_videos %}
+        <tr>
+          <td>{{ v.title }}</td>
+          <td>{{ v.channel }}</td>
+          <td><a href="{{ v.official_url }}" target="_blank" rel="noopener noreferrer">{{ v.official_url }} ↗</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

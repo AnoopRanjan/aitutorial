@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}500 Server Error — {{ app_name }}{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px;margin:2rem auto;text-align:center;padding:2.25rem;">
+  <div class="badge badge-retired" style="margin-bottom:0.75rem;">HTTP 500</div>
+  <h1 style="margin:0 0 0.5rem;">Unexpected Server Error</h1>
+  <p style="color:var(--text-secondary);margin-bottom:1.25rem;">
+    Something went wrong while rendering this page. No persistent state was affected.
+  </p>
+  <a href="{{ url_for('web.home') }}" class="btn btn-primary">Return Home</a>
+</div>
+{% endblock %}

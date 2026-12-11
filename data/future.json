@@ -1,0 +1,263 @@
+[
+  {
+    "id": "future-01",
+    "name": "Agentic AI",
+    "category": "AI Agents",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Goal-directed LLM systems capable of multi-step planning, tool use, and memory persistence.",
+    "enterprise_impact": "Already powering customer support, coding assistants, and enterprise workflow automation."
+  },
+  {
+    "id": "future-02",
+    "name": "Autonomous coding agents",
+    "category": "AI Engineering",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Agents that inspect repositories, edit multiple files, execute tests, and submit pull requests.",
+    "enterprise_impact": "Accelerating feature delivery and migrations while requiring strict human code review."
+  },
+  {
+    "id": "future-03",
+    "name": "Multi-agent orchestration",
+    "category": "AI Agents",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Coordinating specialized planner, coder, researcher, and verifier agents under shared state.",
+    "enterprise_impact": "Enables modular separation of concerns with deterministic workflow guardrails."
+  },
+  {
+    "id": "future-04",
+    "name": "AI-native software development",
+    "category": "Methodology",
+    "maturity_code": "preview",
+    "maturity": "Public Preview",
+    "summary": "Engineering workflows designed around AI-first specs, automated test harnesses, and continuous agent collaboration.",
+    "enterprise_impact": "Reshaping team structures toward smaller product pods with higher architectural review rigor."
+  },
+  {
+    "id": "future-05",
+    "name": "Spec-driven development",
+    "category": "Methodology",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Treating structured requirements, PRDs, and OpenAPI contracts as executable truth consumed by coding agents.",
+    "enterprise_impact": "Dramatically reduces prompt ambiguity and drift across large codebases."
+  },
+  {
+    "id": "future-06",
+    "name": "AI-assisted architecture",
+    "category": "Architecture",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Using cloud assistants and frontier models to draft ADRs, threat models, and Mermaid/C4 diagrams.",
+    "enterprise_impact": "Speeds architectural exploration while keeping lead architects accountable for trade-offs."
+  },
+  {
+    "id": "future-07",
+    "name": "Model Context Protocol",
+    "category": "Protocols",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Open standard enabling uniform, permissioned connections between AI hosts and external tools/data.",
+    "enterprise_impact": "Becoming the de facto enterprise adapter layer across IDEs and agent runtimes."
+  },
+  {
+    "id": "future-08",
+    "name": "Agent-to-Agent communication",
+    "category": "Protocols",
+    "maturity_code": "preview",
+    "maturity": "Public Preview",
+    "summary": "Interoperability standards (such as A2A) allowing cross-vendor agents to discover capabilities and delegate tasks.",
+    "enterprise_impact": "Enables cross-department and multi-vendor agent collaboration without brittle custom glue."
+  },
+  {
+    "id": "future-09",
+    "name": "Context engineering",
+    "category": "AI Engineering",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Systematic design of memory, retrieval, tool definitions, and dynamic context windows rather than static prompts alone.",
+    "enterprise_impact": "Often yields greater reliability gains than switching base foundation models."
+  },
+  {
+    "id": "future-10",
+    "name": "Retrieval-Augmented Generation",
+    "category": "Knowledge AI",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Grounding LLM generations in retrieved, permission-trimmed organizational documents with citations.",
+    "enterprise_impact": "Standard baseline for enterprise factual accuracy and auditability."
+  },
+  {
+    "id": "future-11",
+    "name": "GraphRAG",
+    "category": "Knowledge AI",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Combining vector search with knowledge graphs to answer multi-hop, global thematic queries across connected entities.",
+    "enterprise_impact": "Valuable for complex compliance, supply chain, and investigative datasets."
+  },
+  {
+    "id": "future-12",
+    "name": "Multimodal AI",
+    "category": "Models",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Single models natively processing and generating text, images, audio, and video streams.",
+    "enterprise_impact": "Unlocks automated UI inspection, document layout understanding, and voice agents."
+  },
+  {
+    "id": "future-13",
+    "name": "Small Language Models",
+    "category": "Models",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Compact 1B–14B models (Phi, Gemma, Llama) tuned for low-latency, low-cost specialized tasks.",
+    "enterprise_impact": "Reduces inference costs by 5–20x when paired with smart routing."
+  },
+  {
+    "id": "future-14",
+    "name": "Edge AI",
+    "category": "Infrastructure",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Running quantized ML/SLM inference in retail stores, factories, telecom PoPs, and IoT gateways.",
+    "enterprise_impact": "Solves strict latency, bandwidth, and intermittent-connectivity requirements."
+  },
+  {
+    "id": "future-15",
+    "name": "On-device AI",
+    "category": "Infrastructure",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Executing models directly on laptop NPUs and mobile silicon for zero-cloud-cost privacy.",
+    "enterprise_impact": "Expanding local developer assistants (Ollama/LM Studio) and privacy-preserving mobile UX."
+  },
+  {
+    "id": "future-16",
+    "name": "AI model routing",
+    "category": "AI Operations",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Dynamically sending simple queries to fast/cheap SLMs and complex tasks to frontier reasoning models.",
+    "enterprise_impact": "Core FinOps lever balancing quality SLAs against token spend."
+  },
+  {
+    "id": "future-17",
+    "name": "AI gateways",
+    "category": "AI Operations",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Centralized proxy layer enforcing auth, token quotas, semantic caching, PII redaction, and multi-provider fallback.",
+    "enterprise_impact": "Essential enterprise control point before scaling GenAI across business units."
+  },
+  {
+    "id": "future-18",
+    "name": "LLMOps",
+    "category": "Operations",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Lifecycle practices for prompt versioning, evaluation datasets, safety guardrails, and trace observability.",
+    "enterprise_impact": "Brings software CI/CD discipline to non-deterministic model outputs."
+  },
+  {
+    "id": "future-19",
+    "name": "AgentOps",
+    "category": "Operations",
+    "maturity_code": "preview",
+    "maturity": "Public Preview",
+    "summary": "Operational discipline tracking agent trajectories, tool reliability, loop budgets, and human approval rates.",
+    "enterprise_impact": "Emerging rapidly alongside managed agent runtimes like AgentCore and Agent Engine."
+  },
+  {
+    "id": "future-20",
+    "name": "MLOps",
+    "category": "Operations",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Mature engineering practices for dataset lineage, reproducible training, model registries, and drift monitoring.",
+    "enterprise_impact": "Remains foundational for custom predictive ML and fine-tuned domain models."
+  },
+  {
+    "id": "future-21",
+    "name": "AI FinOps",
+    "category": "Governance",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Measuring, attributing, and optimizing GPU/TPU, PTU, and per-token AI spend across teams.",
+    "enterprise_impact": "Prevents runaway cloud bills when autonomous agent loops scale."
+  },
+  {
+    "id": "future-22",
+    "name": "AI governance",
+    "category": "Governance",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Policies, model inventories, risk assessments, and compliance controls (EU AI Act, NIST AI RMF).",
+    "enterprise_impact": "Mandatory for regulated industries deploying customer-facing or HR/credit AI."
+  },
+  {
+    "id": "future-23",
+    "name": "Responsible AI",
+    "category": "Governance",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Practices ensuring fairness, transparency, content safety, privacy, and human accountability.",
+    "enterprise_impact": "Embedded directly into cloud content safety filters and evaluation pipelines."
+  },
+  {
+    "id": "future-24",
+    "name": "AI cybersecurity",
+    "category": "Security",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Dual discipline of securing AI apps (prompt injection, data poisoning) and using AI for threat detection.",
+    "enterprise_impact": "Critical as attackers automate exploit discovery and social engineering."
+  },
+  {
+    "id": "future-25",
+    "name": "AI-powered platform engineering",
+    "category": "Platform",
+    "maturity_code": "preview",
+    "maturity": "Public Preview",
+    "summary": "Internal developer portals augmented by AI agents generating golden-path IaC templates and self-service runbooks.",
+    "enterprise_impact": "Lowers cognitive load on product teams while preserving platform compliance."
+  },
+  {
+    "id": "future-26",
+    "name": "Self-healing infrastructure",
+    "category": "Operations",
+    "maturity_code": "experimental",
+    "maturity": "Experimental Research",
+    "summary": "Closed-loop AIOps systems detecting anomalies and executing automated remediation within strict blast-radius guardrails.",
+    "enterprise_impact": "Adoption requires proven rollback safety; high-risk actions still require human sign-off."
+  },
+  {
+    "id": "future-27",
+    "name": "Digital twins",
+    "category": "Simulation",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Real-time virtual replicas of physical factories, supply chains, or cloud topologies fed by telemetry.",
+    "enterprise_impact": "Pairing with GenAI allows natural-language 'what-if' scenario simulation."
+  },
+  {
+    "id": "future-28",
+    "name": "Physical AI",
+    "category": "Frontier",
+    "maturity_code": "experimental",
+    "maturity": "Experimental Research",
+    "summary": "Embodied foundation models controlling robotics, autonomous logistics, and industrial manipulation.",
+    "enterprise_impact": "Active research and pilot deployments in warehousing and manufacturing; high safety barriers."
+  },
+  {
+    "id": "future-29",
+    "name": "Forward Deployed Engineering",
+    "category": "Engineering Role",
+    "maturity_code": "ga",
+    "maturity": "Generally Available",
+    "summary": "Embeds hybrid AI/cloud solution engineers directly alongside enterprise users to ship tailored production systems rapidly.",
+    "enterprise_impact": "Bridges the gap between general model capabilities and messy enterprise workflows."
+  }
+]

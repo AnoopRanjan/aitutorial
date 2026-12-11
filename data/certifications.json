@@ -1,0 +1,164 @@
+[
+  {
+    "id": "cert-azure-ai-901",
+    "provider": "azure",
+    "provider_label": "Microsoft Azure",
+    "code": "AI-901",
+    "name": "Microsoft Certified: Azure AI Fundamentals",
+    "level": "Foundational",
+    "status_code": "ga",
+    "status": "Current (Updated from AI-900)",
+    "description": "Validates foundational knowledge of AI workloads, generative AI, Microsoft Foundry concepts, computer vision, and NLP on Azure.",
+    "prerequisites": "No formal prerequisites; ideal starting point for developers, managers, and IT freshers.",
+    "domains": [
+      "AI workloads & Responsible AI",
+      "Generative AI & Microsoft Foundry fundamentals",
+      "Computer vision, NLP & Document Intelligence"
+    ],
+    "official_url": "https://learn.microsoft.com/en-us/credentials/"
+  },
+  {
+    "id": "cert-azure-ai-103",
+    "provider": "azure",
+    "provider_label": "Microsoft Azure",
+    "code": "AI-103",
+    "name": "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
+    "level": "Associate",
+    "status_code": "ga",
+    "status": "Current (Replaced Retired AI-102)",
+    "description": "Tests production skills building generative AI applications, RAG pipelines, content safety, and agentic workflows on Microsoft Foundry.",
+    "prerequisites": "Proficiency in Python or C# and REST APIs; replaces the legacy AI-102 Azure AI Engineer Associate exam.",
+    "domains": [
+      "Plan & govern Microsoft Foundry solutions",
+      "Implement generative AI & RAG with Azure AI Search",
+      "Build & deploy AI agents and multimodal pipelines"
+    ],
+    "official_url": "https://learn.microsoft.com/en-us/credentials/"
+  },
+  {
+    "id": "cert-azure-az-305",
+    "provider": "azure",
+    "provider_label": "Microsoft Azure",
+    "code": "AZ-305",
+    "name": "Microsoft Certified: Azure Solutions Architect Expert",
+    "level": "Expert",
+    "status_code": "ga",
+    "status": "Active",
+    "description": "Validates enterprise architecture design for identity, governance, data storage, business continuity, and scalable Azure infrastructure.",
+    "prerequisites": "Requires active AZ-104 (Microsoft Certified: Azure Administrator Associate) alongside passing AZ-305.",
+    "domains": [
+      "Design identity, governance & monitoring",
+      "Design data storage & Fabric/SQL architectures",
+      "Design infrastructure, networking & BCDR"
+    ],
+    "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/"
+  },
+  {
+    "id": "cert-aws-aif-c01",
+    "provider": "aws",
+    "provider_label": "Amazon AWS",
+    "code": "AIF-C01",
+    "name": "AWS Certified AI Practitioner",
+    "level": "Foundational",
+    "status_code": "ga",
+    "status": "Active",
+    "description": "Validates practical understanding of AI/ML fundamentals, Amazon Bedrock, foundation model trade-offs, and responsible AI security.",
+    "prerequisites": "Recommended general familiarity with AWS Cloud concepts.",
+    "domains": [
+      "Fundamentals of AI & ML",
+      "Generative AI & Amazon Bedrock applications",
+      "Security, compliance & governance for AI"
+    ],
+    "official_url": "https://aws.amazon.com/certification/certified-ai-practitioner/"
+  },
+  {
+    "id": "cert-aws-mla-c02",
+    "provider": "aws",
+    "provider_label": "Amazon AWS",
+    "code": "MLA-C02",
+    "name": "AWS Certified Machine Learning Engineer – Associate",
+    "level": "Associate",
+    "status_code": "ga",
+    "status": "Current (Legacy MLS-C01 Retired)",
+    "description": "Assesses hands-on engineering of data preparation, SageMaker AI training, Bedrock generative pipelines, and MLOps monitoring.",
+    "prerequisites": "Hands-on AWS ML/Python experience; note that the older ML Specialty (MLS-C01) exam has been retired.",
+    "domains": [
+      "Data preparation for ML & RAG",
+      "Model development, Bedrock & SageMaker tuning",
+      "Deployment, orchestration & MLOps security"
+    ],
+    "official_url": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+  },
+  {
+    "id": "cert-aws-saa-c03",
+    "provider": "aws",
+    "provider_label": "Amazon AWS",
+    "code": "SAA-C03",
+    "name": "AWS Certified Solutions Architect – Associate",
+    "level": "Associate",
+    "status_code": "ga",
+    "status": "Active (Professional path: SAP-C03)",
+    "description": "Core credential validating resilient, secure, high-performing, and cost-optimized distributed system design on AWS.",
+    "prerequisites": "1+ year of hands-on AWS architecture experience recommended; leads into SAP-C03 Solutions Architect – Professional.",
+    "domains": [
+      "Design secure architectures",
+      "Design resilient architectures",
+      "Design high-performing & cost-optimized systems"
+    ],
+    "official_url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
+  },
+  {
+    "id": "cert-gcp-genai-leader",
+    "provider": "gcp",
+    "provider_label": "Google Cloud",
+    "code": "GenAI Leader",
+    "name": "Google Cloud Generative AI Leader",
+    "level": "Foundational",
+    "status_code": "ga",
+    "status": "Active",
+    "description": "Foundational certification focused on GenAI strategy, Gemini/Vertex AI capabilities, prompt techniques, and enterprise governance.",
+    "prerequisites": "No coding prerequisites; suited for technical leads, architects, and engineering managers.",
+    "domains": [
+      "Fundamentals of generative AI",
+      "Google Cloud GenAI offerings",
+      "Responsible AI & business value implementation"
+    ],
+    "official_url": "https://cloud.google.com/learn/certification"
+  },
+  {
+    "id": "cert-gcp-pca",
+    "provider": "gcp",
+    "provider_label": "Google Cloud",
+    "code": "PCA",
+    "name": "Google Cloud Certified Professional Cloud Architect",
+    "level": "Professional",
+    "status_code": "ga",
+    "status": "Active",
+    "description": "Validates ability to design, secure, scale, and operate enterprise Google Cloud architectures across GKE, Cloud Run, BigQuery, and VPCs.",
+    "prerequisites": "3+ years industry experience including 1+ year designing solutions on Google Cloud.",
+    "domains": [
+      "Designing & planning cloud solution architecture",
+      "Managing & provisioning cloud infrastructure",
+      "Security, compliance & operational reliability"
+    ],
+    "official_url": "https://cloud.google.com/learn/certification/cloud-architect"
+  },
+  {
+    "id": "cert-gcp-pml",
+    "provider": "gcp",
+    "provider_label": "Google Cloud",
+    "code": "PMLE",
+    "name": "Google Cloud Certified Professional Machine Learning Engineer",
+    "level": "Professional",
+    "status_code": "ga",
+    "status": "Active",
+    "description": "Tests end-to-end MLOps and GenAI engineering using Vertex AI, Model Garden, Agent Builder, BigQuery ML, and feature pipelines.",
+    "prerequisites": "Hands-on experience building and serving ML/GenAI systems on Google Cloud.",
+    "domains": [
+      "Architecting low-code & custom AI solutions",
+      "Training, tuning & serving Vertex AI models",
+      "Automating MLOps & GenAI evaluation pipelines"
+    ],
+    "official_url": "https://cloud.google.com/learn/certification/machine-learning-engineer"
+  }
+]

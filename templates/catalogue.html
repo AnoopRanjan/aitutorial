@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="hero-card" style="padding:1.65rem 1.85rem;">
+  <div class="badge-row" style="margin-bottom:0.6rem;">
+    <span class="badge badge-{{ accent }}">{{ page_title }}</span>
+    <span class="badge badge-neutral">{{ services|length }} of {{ total_unfiltered }} shown</span>
+  </div>
+  <h1 class="hero-title" style="font-size:1.85rem;">{{ page_title }}</h1>
+  <p class="hero-subtitle" style="margin-bottom:0;">{{ page_subtitle }}</p>
+</section>
+
+<form class="filter-bar" method="get">
+  <input
+    type="search"
+    name="q"
+    value="{{ query }}"
+    class="filter-input"
+    placeholder="Filter {{ page_title }} by name, feature, or use case..."
+    aria-label="Filter services"
+  />
+  <select name="category" class="filter-select" aria-label="Category filter">
+    <option value="all" {% if selected_cat == 'all' %}selected{% endif %}>All Categories</option>
+    {% for cat in categories %}
+    <option value="{{ cat }}" {% if selected_cat|lower == cat|lower %}selected{% endif %}>{{ cat }}</option>
+    {% endfor %}
+  </select>
+  <select name="difficulty" class="filter-select" aria-label="Difficulty filter">
+    <option value="all" {% if selected_diff == 'all' %}selected{% endif %}>All Levels</option>
+    <option value="beginner" {% if selected_diff == 'beginner' %}selected{% endif %}>Beginner</option>
+    <option value="intermediate" {% if selected_diff == 'intermediate' %}selected{% endif %}>Intermediate</option>
+    <option value="advanced" {% if selected_diff == 'advanced' %}selected{% endif %}>Advanced</option>
+  </select>
+  <select name="status" class="filter-select" aria-label="Availability status filter">
+    <option value="all" {% if selected_status == 'all' %}selected{% endif %}>All Statuses</option>
+    <option value="ga" {% if selected_status == 'ga' %}selected{% endif %}>Generally Available</option>
+    <option value="preview" {% if selected_status == 'preview' %}selected{% endif %}>Preview</option>
+    <option value="deprecated" {% if selected_status == 'deprecated' %}selected{% endif %}>Deprecated</option>
+    <option value="retired" {% if selected_status == 'retired' %}selected{% endif %}>Retired / Shut Down</option>
+  </select>
+  <button type="submit" class="btn btn-primary btn-sm">Apply Filters</button>
+  <a href="{{ request.path }}" class="btn btn-outline btn-sm">Reset</a>
+</form>
+
+{% if services|length == 0 %}
+<div class="card">
+  <h2 style="margin-top:0;">No matching services found</h2>
+  <p style="color:var(--text-secondary);">Try clearing one of your active filters or searching a broader keyword.</p>
+  <a href="{{ request.path }}" class="btn btn-primary btn-sm">Reset Filters</a>
+</div>
+{% else %}
+<div class="grid grid-3">
+  {% for svc in services %}
+  <article class="card card-interactive card-{{ accent }}" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.85rem;">
+    <div>
+      <div class="badge-row" style="margin-bottom:0.55rem;">
+        <span class="badge badge-{{ accent }}">{{ svc.category }}</span>
+        <span class="badge badge-{{ svc.status_code }}">{{ svc.availability_status }}</span>
+        <span class="badge badge-neutral">{{ svc.difficulty|capitalize }}</span>
+      </div>
+      <h2 style="margin:0 0 0.4rem;font-size:1.08rem;">
+        <a href="{{ url_for('web.service_detail', service_id=svc.id) }}" style="color:var(--text-primary);">
+          {{ svc.name }}
+        </a>
+      </h2>
+      <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">{{ svc.beginner_definition }}</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;padding-top:0.5rem;border-top:1px solid var(--border-subtle);">
+      <a href="{{ url_for('web.service_detail', service_id=svc.id) }}" class="btn btn-primary btn-sm">Study Card</a>
+      <div style="display:flex;gap:0.4rem;">
+        <button type="button" class="btn btn-outline btn-sm" data-bookmark-id="{{ svc.id }}">☆ Bookmark</button>
+        <button type="button" class="btn btn-outline btn-sm" data-complete-id="{{ svc.id }}">Mark Complete</button>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

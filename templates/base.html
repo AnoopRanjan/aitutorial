@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{% block meta_description %}{{ app_tagline }} — Comprehensive AI Cloud Architecture & Automation study platform covering Azure, AWS, GCP, Independent AI, and the 20-stage automated SDLC.{% endblock %}" />
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/progress.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/search.js') }}" defer></script>
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="academy-sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="{{ url_for('web.home') }}" class="brand-link">
+          <img src="{{ url_for('static', filename='images/favicon.svg') }}" alt="" class="brand-logo" />
+          <span>AI Cloud Academy</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        {% for group in nav_groups %}
+        <div class="nav-group">
+          <div class="nav-group-title">{{ group.group }}</div>
+          {% for item in group["items"] %}
+          <a href="{{ item.path }}"
+             class="nav-link {% if current_path == item.path %}active{% endif %}">
+            <span>{{ item.label }}</span>
+            {% if item.badge %}
+            <span class="nav-dot {{ item.badge }}" aria-hidden="true"></span>
+            {% endif %}
+          </a>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </nav>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle navigation menu">☰ Menu</button>
+          <div class="global-search-wrap">
+            <label for="global-search-input" class="sr-only">Search services, SDLC stages, projects, and glossary</label>
+            <input
+              id="global-search-input"
+              type="search"
+              class="global-search-input"
+              placeholder="Search Azure, AWS, GCP, AI tools, SDLC, projects... (press /)"
+              autocomplete="off"
+            />
+            <div class="search-results-dropdown" id="global-search-results" role="region" aria-label="Search results"></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill-stat hide-mobile" title="Completed modules stored in browser localStorage">
+            ✓ <span id="topbar-completed-count">0</span> Completed
+          </span>
+          <span class="pill-stat hide-mobile" title="Bookmarked modules stored in browser localStorage">
+            ★ <span id="topbar-bookmark-count">0</span> Saved
+          </span>
+          <button type="button" class="btn btn-outline btn-sm" id="theme-toggle-btn">
+            🌙 Dark Mode
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content" id="main-content">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="site-footer">
+        <div>
+          <strong>{{ app_name }}</strong> — {{ app_tagline }}
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="{{ url_for('web.sdlc') }}">20-Stage SDLC</a>
+          <a href="{{ url_for('web.comparison') }}">Multi-Cloud Comparison</a>
+          <a href="{{ url_for('web.reports') }}">Verification &amp; Readiness</a>
+          <a href="/api/health">REST API Health</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+  {% block scripts_extra %}{% endblock %}
+</body>
+</html>

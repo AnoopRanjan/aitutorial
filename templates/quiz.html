@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Quizzes &amp; Assessments — {{ app_name }}{% endblock %}
+
+{% block scripts_extra %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+<section class="hero-card" style="padding:1.65rem 1.85rem;">
+  <div class="badge-row" style="margin-bottom:0.6rem;">
+    <span class="badge badge-ai_tools">Server-Validated Assessments</span>
+    <span class="badge badge-neutral">{{ quizzes|length }} Modules</span>
+  </div>
+  <h1 class="hero-title" style="font-size:1.85rem;">Interactive Knowledge Quizzes &amp; Assessments</h1>
+  <p class="hero-subtitle" style="margin-bottom:0;">
+    Test your understanding across Azure, AWS, GCP, Agentic AI, RAG, and DevSecOps. Submissions are graded statelessly via <code>POST /api/quiz/submit</code> and saved locally in your browser.
+  </p>
+</section>
+
+<div style="display:flex;flex-direction:column;gap:1.25rem;">
+  {% for qz in quizzes %}
+  <section class="card" id="{{ qz.id }}">
+    <div class="badge-row" style="margin-bottom:0.45rem;">
+      <span class="badge badge-{{ qz.provider }}">{{ qz.module_label }}</span>
+      <span class="badge badge-neutral">{{ qz.difficulty|capitalize }}</span>
+      <span class="badge badge-neutral">{{ qz.questions|length }} Questions</span>
+    </div>
+    <h2 style="margin:0 0 0.75rem;font-size:1.2rem;">{{ qz.title }}</h2>
+    <form class="quiz-form" data-quiz-id="{{ qz.id }}">
+      {% for q in qz.questions %}
+      <fieldset style="border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:0.85rem;margin:0 0 0.85rem;">
+        <legend style="font-weight:600;padding:0 0.35rem;">{{ loop.index }}. {{ q.prompt }}</legend>
+        <div style="display:flex;flex-direction:column;gap:0.4rem;">
+          {% for opt in q.options %}
+          <label style="display:flex;align-items:flex-start;gap:0.5rem;cursor:pointer;font-size:0.92rem;">
+            <input type="radio" name="{{ qz.id }}-{{ q.id }}" data-question-id="{{ q.id }}" value="{{ loop.index0 }}" required />
+            <span>{{ opt }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary">Grade Assessment</button>
+    </form>
+    <div id="quiz-result-{{ qz.id }}"></div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

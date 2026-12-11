@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Official Video Library — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="hero-card" style="padding:1.65rem 1.85rem;">
+  <div class="badge-row" style="margin-bottom:0.6rem;">
+    <span class="badge badge-ai_tools">youtube-nocookie.com Lazy Embeds</span>
+    <span class="badge badge-ga">Verified Official Channels Only</span>
+  </div>
+  <h1 class="hero-title" style="font-size:1.85rem;">Official Embedded Training Video Library</h1>
+  <p class="hero-subtitle" style="margin-bottom:0;">
+    Every embedded video uses a verified YouTube video ID from an official vendor channel. Topics without an independently verified embeddable ID are transparently marked unavailable with direct official channel/documentation links.
+  </p>
+</section>
+
+<form class="filter-bar" method="get">
+  <input type="search" name="q" value="{{ query }}" class="filter-input" placeholder="Search video title, channel, or technology..." aria-label="Search videos" />
+  <select name="provider" class="filter-select" aria-label="Provider filter">
+    <option value="all" {% if selected_provider == 'all' %}selected{% endif %}>All Providers</option>
+    <option value="azure" {% if selected_provider == 'azure' %}selected{% endif %}>Microsoft Azure</option>
+    <option value="aws" {% if selected_provider == 'aws' %}selected{% endif %}>Amazon AWS</option>
+    <option value="gcp" {% if selected_provider == 'gcp' %}selected{% endif %}>Google Cloud</option>
+    <option value="ai_tools" {% if selected_provider == 'ai_tools' %}selected{% endif %}>Independent AI &amp; DevOps</option>
+  </select>
+  <select name="category" class="filter-select" aria-label="Category filter">
+    <option value="all" {% if selected_category == 'all' %}selected{% endif %}>All Categories</option>
+    {% for cat in categories %}
+    <option value="{{ cat }}" {% if selected_category|lower == cat|lower %}selected{% endif %}>{{ cat }}</option>
+    {% endfor %}
+  </select>
+  <select name="difficulty" class="filter-select" aria-label="Difficulty filter">
+    <option value="all" {% if selected_difficulty == 'all' %}selected{% endif %}>All Levels</option>
+    <option value="beginner" {% if selected_difficulty == 'beginner' %}selected{% endif %}>Beginner</option>
+    <option value="intermediate" {% if selected_difficulty == 'intermediate' %}selected{% endif %}>Intermediate</option>
+    <option value="advanced" {% if selected_difficulty == 'advanced' %}selected{% endif %}>Advanced</option>
+  </select>
+  <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+  <a href="{{ url_for('web.videos') }}" class="btn btn-outline btn-sm">Reset</a>
+</form>
+
+<div class="grid grid-3">
+  {% for video in videos %}
+  <article class="card card-{{ video.provider }}">
+    {% if video.video_available and video.youtube_id %}
+    <div class="video-frame-wrap" style="margin-bottom:0.8rem;">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/{{ video.youtube_id }}"
+        title="{{ video.title }}"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+    {% else %}
+    <div class="video-unavailable" style="margin-bottom:0.8rem;">
+      <span class="badge badge-preview" style="margin-bottom:0.4rem;">Video Unavailable for Embed</span>
+      <p style="margin:0;font-size:0.84rem;color:var(--text-secondary);">
+        No verified individual embed ID pinned; open the official vendor channel or documentation directly.
+      </p>
+    </div>
+    {% endif %}
+
+    <div class="badge-row" style="margin-bottom:0.45rem;">
+      <span class="badge badge-{{ video.provider }}">{{ video.channel }}</span>
+      <span class="badge badge-neutral">{{ video.category }}</span>
+      <span class="badge badge-neutral">{{ video.difficulty|capitalize }}</span>
+    </div>
+    <h2 style="margin:0 0 0.35rem;font-size:1.02rem;">{{ video.title }}</h2>
+    <p style="margin:0 0 0.5rem;font-size:0.84rem;color:var(--text-secondary);">
+      <strong>Technology:</strong> {{ video.technology }} • <strong>Verified:</strong> {{ video.verified_date }}
+      {% if video.duration %} • <strong>Duration:</strong> {{ video.duration }}{% endif %}
+    </p>
+    <a href="{{ video.official_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+      {% if video.video_available %}Watch on YouTube ↗{% else %}Open Official Channel / Docs ↗{% endif %}
+    </a>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

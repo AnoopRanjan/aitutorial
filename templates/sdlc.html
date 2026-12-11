@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}20-Stage Automated SDLC — {{ app_name }}{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+{% endblock %}
+
+{% block content %}
+<section class="hero-card" style="padding:1.65rem 1.85rem;">
+  <div class="badge-row" style="margin-bottom:0.6rem;">
+    <span class="badge badge-ai_tools">End-to-End Lifecycle</span>
+    <span class="badge badge-preview">Human-in-the-Loop Governance</span>
+  </div>
+  <h1 class="hero-title" style="font-size:1.85rem;">Complete 20-Stage AI-Automated SDLC</h1>
+  <p class="hero-subtitle" style="margin-bottom:0;">
+    Learn how AI accelerates every engineering stage—from business requirements and UI wireframes to Python APIs, databases, RAG, testing, IaC, CI/CD, and AIOps—while enforcing mandatory human approvals for security-sensitive changes, destructive operations, and production releases.
+  </p>
+</section>
+
+<section class="card" style="margin-bottom:1.5rem;">
+  <h2 style="margin-top:0;font-size:1.15rem;">Human-in-the-Loop (HITL) Governance Boundaries</h2>
+  <p style="color:var(--text-secondary);margin-bottom:0.75rem;">
+    Enterprise AI automation must separate <strong>autonomous draft generation</strong> from <strong>irreversible production authority</strong>. Stages flagged with a <span class="badge badge-preview">Human Approval Required</span> gate enforce explicit review before execution.
+  </p>
+  <div class="diagram-box">
+    <div class="mermaid">
+flowchart TD
+  AI["AI Agent Generates Specs, Code, Tests, &amp; IaC Plan"] --> Gate1{"Gate 1: Auth, Data Schema &amp; Security Policy"}
+  Gate1 -->|Approved by Lead/SecOps| CI["Automated CI: Lint, Unit, E2E, SAST, Trivy"]
+  CI --> Gate2{"Gate 2: Production Deploy &amp; Destructive Infra Change"}
+  Gate2 -->|Approved by Release Owner| Prod["Canary / Blue-Green Production Rollout"]
+  Prod --> AIOps["AIOps Telemetry &amp; Remediation Draft"]
+  AIOps --> Gate3{"Gate 3: Rollback or DB Failover Approval"}
+    </div>
+  </div>
+</section>
+
+<div style="display:flex;flex-direction:column;gap:1.15rem;">
+  {% for stage in stages %}
+  <article class="card" id="{{ stage.id }}">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.6rem;">
+      <div>
+        <div class="badge-row" style="margin-bottom:0.4rem;">
+          <span class="badge badge-ai_tools">Stage {{ stage.stage_number }}</span>
+          <span class="badge badge-neutral">{{ stage.difficulty|capitalize }}</span>
+          {% if stage.human_approval_required %}
+          <span class="badge badge-preview">Human Approval Required</span>
+          {% else %}
+          <span class="badge badge-ga">AI-Assisted / Automated</span>
+          {% endif %}
+        </div>
+        <h2 style="margin:0;font-size:1.25rem;">{{ stage.title }}</h2>
+      </div>
+      <div style="display:flex;gap:0.4rem;">
+        <button type="button" class="btn btn-outline btn-sm" data-bookmark-id="{{ stage.id }}">☆ Bookmark</button>
+        <button type="button" class="btn btn-outline btn-sm" data-complete-id="{{ stage.id }}">Mark Complete</button>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="gap:1rem;">
+      <div>
+        <h3 style="font-size:0.95rem;margin:0 0 0.25rem;">Purpose</h3>
+        <p style="margin:0 0 0.65rem;">{{ stage.purpose }}</p>
+        <h3 style="font-size:0.95rem;margin:0 0 0.25rem;">Architecture &amp; Flow</h3>
+        <p style="margin:0 0 0.65rem;color:var(--text-secondary);">{{ stage.architecture }}</p>
+        <h3 style="font-size:0.95rem;margin:0 0 0.25rem;">Implementation Pattern</h3>
+        <p style="margin:0;color:var(--text-secondary);">{{ stage.implementation }}</p>
+      </div>
+      <div>
+        <h3 style="font-size:0.95rem;margin:0 0 0.25rem;">Recommended Tools</h3>
+        <div class="badge-row" style="margin-bottom:0.65rem;">
+          {% for tool in stage.recommended_tools %}
+          <span class="badge badge-neutral">{{ tool }}</span>
+          {% endfor %}
+        </div>
+        <h3 style="font-size:0.95rem;margin:0 0 0.25rem;">Security &amp; Human Gate</h3>
+        <p style="margin:0 0 0.65rem;color:var(--text-secondary);">{{ stage.security }}</p>
+        <h3 style="font-size:0.95rem;margin:0 0 0.25rem;">Limitations</h3>
+        <p style="margin:0 0 0.65rem;color:var(--text-secondary);">{{ stage.limitations }}</p>
+        <h3 style="font-size:0.95rem;margin:0 0 0.25rem;">Practical Example</h3>
+        <p style="margin:0;background:var(--bg-subtle);padding:0.65rem;border-radius:var(--radius-sm);font-size:0.88rem;">{{ stage.practical_example }}</p>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

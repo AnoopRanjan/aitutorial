@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}100-Hour Learning Roadmap — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="hero-card" style="padding:1.65rem 1.85rem;">
+  <div class="badge-row" style="margin-bottom:0.6rem;">
+    <span class="badge badge-ai_tools">Structured Curriculum</span>
+    <span class="badge badge-ga" id="roadmap-hours-done">0 / {{ roadmap.total_hours }} hrs</span>
+  </div>
+  <h1 class="hero-title" style="font-size:1.85rem;">100-Hour AI Cloud Architecture Roadmap</h1>
+  <p class="hero-subtitle">
+    Check off tracks as you complete them. Your progress is persisted locally in your browser via <code>localStorage</code> with zero account or database required.
+  </p>
+  <div class="progress-track" style="max-width:560px;">
+    <div class="progress-fill" id="roadmap-progress-bar" style="width:0%;"></div>
+  </div>
+</section>
+
+<div class="grid grid-2">
+  {% for track in roadmap.tracks %}
+  <article class="card" data-roadmap-track="{{ track.id }}" data-roadmap-hours="{{ track.hours }}">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
+      <div>
+        <div class="badge-row" style="margin-bottom:0.4rem;">
+          <span class="badge badge-{{ track.accent }}">{{ track.hours }} Hours</span>
+          <span class="badge badge-neutral">{{ track.difficulty|capitalize }}</span>
+        </div>
+        <h2 style="margin:0 0 0.35rem;font-size:1.1rem;">{{ track.order }}. {{ track.title }}</h2>
+      </div>
+      <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.84rem;font-weight:600;cursor:pointer;">
+        <input type="checkbox" data-roadmap-track="{{ track.id }}" />
+        Done
+      </label>
+    </div>
+    <p style="margin:0.35rem 0 0.75rem;color:var(--text-secondary);font-size:0.9rem;">{{ track.description }}</p>
+    <h3 style="font-size:0.88rem;margin:0 0 0.35rem;">Key Outcomes &amp; Modules</h3>
+    <ul style="margin:0 0 0.85rem;padding-left:1.15rem;font-size:0.87rem;">
+      {% for item in track.outcomes %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;padding-top:0.5rem;border-top:1px solid var(--border-subtle);">
+      <span style="font-size:0.82rem;color:var(--text-muted);"><strong>Assessment:</strong> {{ track.assessment }}</span>
+      <a href="{{ track.link }}" class="btn btn-outline btn-sm">Open Track ↗</a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,140 @@
+[
+  {
+    "id": "quiz-multi-cloud-foundations",
+    "module_id": "multi-cloud",
+    "module_label": "Multi-Cloud & Lifecycle",
+    "provider": "ai_tools",
+    "difficulty": "beginner",
+    "title": "AI Cloud Architecture & Automated SDLC Foundations",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which protocol standardizes how an AI agent connects vertically to external tools, databases, and APIs?",
+        "options": [
+          "Model Context Protocol (MCP)",
+          "Simple Mail Transfer Protocol (SMTP)",
+          "BGP Routing",
+          "SOAP XML"
+        ],
+        "correct_index": 0,
+        "explanation": "MCP acts as a standardized adapter ('USB-C for AI') connecting AI clients and agents to external tools and data sources."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why should a Vercel serverless Python Flask application store user bookmarks in browser localStorage or an external cloud database rather than local files?",
+        "options": [
+          "Python cannot read JSON files locally",
+          "Serverless function filesystems are ephemeral/read-only across invocations",
+          "localStorage is required by PEP 8",
+          "Flask disables HTTP GET requests on serverless"
+        ],
+        "correct_index": 1,
+        "explanation": "Serverless functions scale statelessly and do not preserve local filesystem writes across invocations or instances."
+      },
+      {
+        "id": "q3",
+        "prompt": "In an enterprise AI-automated SDLC, which action MUST pass a mandatory human-in-the-loop approval gate?",
+        "options": [
+          "Formatting Python files with Ruff",
+          "Generating a local Mermaid diagram",
+          "Applying destructive database migrations or promoting to production",
+          "Running read-only unit tests in CI"
+        ],
+        "correct_index": 2,
+        "explanation": "Destructive database changes, security policy modifications, and production deployments require explicit human accountability."
+      }
+    ]
+  },
+  {
+    "id": "quiz-azure-aws-gcp",
+    "module_id": "cloud-services",
+    "module_label": "Azure, AWS & GCP AI",
+    "provider": "azure",
+    "difficulty": "intermediate",
+    "title": "Verified Azure, AWS, and Google Cloud AI Platforms",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which Azure service is Microsoft's designated target replacement for retiring Azure Cache for Redis SKUs?",
+        "options": [
+          "Azure Table Storage",
+          "Azure Managed Redis",
+          "Azure Synapse Data Explorer",
+          "Azure Artifacts"
+        ],
+        "correct_index": 1,
+        "explanation": "Azure Managed Redis (built on Redis Enterprise) is Microsoft's strategic replacement for retiring Azure Cache for Redis tiers."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which AWS offering provides a framework-agnostic managed runtime with Runtime, Memory, and MCP Gateway for production agents?",
+        "options": [
+          "Amazon Polly",
+          "Amazon Bedrock AgentCore",
+          "Amazon Glacier",
+          "AWS CodeArtifact"
+        ],
+        "correct_index": 1,
+        "explanation": "Amazon Bedrock AgentCore supplies serverless microVM Runtime, Memory, MCP Gateway, Identity, and Observability for AI agents."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which Google Cloud pair combines an open-source code-first agent SDK with its managed serverless agent runtime?",
+        "options": [
+          "Cloud Scheduler + Memorystore",
+          "Agent Development Kit (ADK) + Vertex AI Agent Engine",
+          "Bigtable + Cloud Armor",
+          "App Engine + Cloud DNS"
+        ],
+        "correct_index": 1,
+        "explanation": "Google's Agent Development Kit (ADK) builds single/multi-agent logic that deploys cleanly to Vertex AI Agent Engine or Cloud Run."
+      }
+    ]
+  },
+  {
+    "id": "quiz-devsecops-rag",
+    "module_id": "devsecops-rag",
+    "module_label": "RAG, Security & DevSecOps",
+    "provider": "aws",
+    "difficulty": "advanced",
+    "title": "Enterprise RAG, Testing, and AI Security Verification",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Why does enterprise RAG typically combine BM25 keyword search with vector similarity and ACL trimming?",
+        "options": [
+          "To increase database storage fees",
+          "To catch exact identifiers/acronyms AND prevent unauthorized users from retrieving restricted chunks",
+          "To bypass HTTPS TLS encryption",
+          "Because LLMs only accept CSV input"
+        ],
+        "correct_index": 1,
+        "explanation": "Hybrid search preserves exact keyword recall while semantic vectors capture meaning, and ACL trimming prevents cross-tenant/unauthorized data leaks."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which pair of open-source tools specializes in LLM red-teaming/vulnerability probing and prompt regression testing in CI?",
+        "options": [
+          "Garak & Promptfoo",
+          "Nginx & Gunicorn",
+          "Bicep & CloudFormation",
+          "HTML5 & Flexbox"
+        ],
+        "correct_index": 0,
+        "explanation": "Garak probes LLMs for jailbreaks/leakage/toxicity, while Promptfoo runs automated prompt evaluation assertions in CI."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which Azure certification replaced the retired AI-102 (Azure AI Engineer Associate) exam?",
+        "options": [
+          "AZ-900",
+          "AI-103 (Azure AI Apps and Agents Developer Associate)",
+          "MLS-C01",
+          "DP-100"
+        ],
+        "correct_index": 1,
+        "explanation": "Microsoft replaced AI-102 with AI-103 (Azure AI Apps and Agents Developer Associate) and updated AI-900 to AI-901."
+      }
+    ]
+  }
+]

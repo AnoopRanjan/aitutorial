@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% block title %}{{ service.name }} ({{ service.provider_label }}) — {{ app_name }}{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+{% endblock %}
+
+{% block content %}
+<nav aria-label="Breadcrumb" style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.85rem;">
+  <a href="{{ url_for('web.home') }}">Home</a> /
+  <a href="/{{ 'ai-tools' if service.provider == 'ai_tools' else service.provider }}">{{ service.provider_label }}</a> /
+  <span>{{ service.name }}</span>
+</nav>
+
+<section class="card card-{{ service.provider }}" style="margin-bottom:1.25rem;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;">
+    <div>
+      <div class="badge-row" style="margin-bottom:0.6rem;">
+        <span class="badge badge-{{ service.provider }}">{{ service.provider_label }}</span>
+        <span class="badge badge-neutral">{{ service.category }}</span>
+        <span class="badge badge-{{ service.status_code }}">{{ service.availability_status }}</span>
+        <span class="badge badge-neutral">{{ service.difficulty|capitalize }}</span>
+        <span class="badge badge-neutral">Verified: {{ service.last_verified_date }}</span>
+      </div>
+      <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">{{ service.name }}</h1>
+      <p style="margin:0;color:var(--text-secondary);max-width:75ch;">{{ service.beginner_definition }}</p>
+    </div>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <button type="button" class="btn btn-outline btn-sm" data-bookmark-id="{{ service.id }}">☆ Bookmark</button>
+      <button type="button" class="btn btn-outline btn-sm" data-complete-id="{{ service.id }}">Mark Complete</button>
+      <a href="{{ service.official_docs_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Official Docs ↗</a>
+    </div>
+  </div>
+</section>
+
+<div class="grid grid-2" style="margin-bottom:1.25rem;">
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.1rem;">Advanced Technical &amp; Enterprise Explanation</h2>
+    <p>{{ service.advanced_explanation }}</p>
+    <h3 style="font-size:0.98rem;margin-bottom:0.35rem;">Why It Is Required</h3>
+    <p style="margin-top:0;">{{ service.why_required }}</p>
+    <h3 style="font-size:0.98rem;margin-bottom:0.35rem;">How It Works</h3>
+    <p style="margin-top:0;margin-bottom:0;">{{ service.how_it_works }}</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.1rem;">Architecture Diagram</h2>
+    <div class="diagram-box">
+      <div class="mermaid">{{ service.architecture_diagram }}</div>
+    </div>
+    <div class="grid grid-3" style="gap:0.65rem;margin-top:0.75rem;">
+      <div style="background:var(--azure-bg);padding:0.65rem;border-radius:var(--radius-sm);">
+        <strong style="font-size:0.75rem;color:var(--azure);display:block;">Azure Equivalent</strong>
+        <span style="font-size:0.84rem;">{{ service.equivalents.azure }}</span>
+      </div>
+      <div style="background:var(--aws-bg);padding:0.65rem;border-radius:var(--radius-sm);">
+        <strong style="font-size:0.75rem;color:var(--aws);display:block;">AWS Equivalent</strong>
+        <span style="font-size:0.84rem;">{{ service.equivalents.aws }}</span>
+      </div>
+      <div style="background:var(--gcp-bg);padding:0.65rem;border-radius:var(--radius-sm);">
+        <strong style="font-size:0.75rem;color:var(--gcp);display:block;">GCP Equivalent</strong>
+        <span style="font-size:0.84rem;">{{ service.equivalents.gcp }}</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="grid grid-2" style="margin-bottom:1.25rem;">
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.1rem;">Key Features &amp; Enterprise Use Cases</h2>
+    <h3 style="font-size:0.95rem;margin-bottom:0.3rem;">Key Features</h3>
+    <ul>
+      {% for feat in service.key_features %}
+      <li>{{ feat }}</li>
+      {% endfor %}
+    </ul>
+    <h3 style="font-size:0.95rem;margin-bottom:0.3rem;">Enterprise Use Cases</h3>
+    <ul style="margin-bottom:0;">
+      {% for uc in service.enterprise_use_cases %}
+      <li>{{ uc }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.1rem;">Trade-Offs, Security &amp; Pricing</h2>
+    <div class="grid grid-2" style="gap:0.75rem;">
+      <div>
+        <h3 style="font-size:0.95rem;margin:0 0 0.3rem;color:var(--success);">Advantages</h3>
+        <ul style="margin:0;padding-left:1.1rem;">
+          {% for adv in service.advantages %}<li>{{ adv }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:0.95rem;margin:0 0 0.3rem;color:var(--warning);">Limitations</h3>
+        <ul style="margin:0;padding-left:1.1rem;">
+          {% for lim in service.limitations %}<li>{{ lim }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <h3 style="font-size:0.95rem;margin:0.85rem 0 0.25rem;">Security Considerations</h3>
+    <p style="margin:0;">{{ service.security_considerations }}</p>
+    <h3 style="font-size:0.95rem;margin:0.75rem 0 0.25rem;">Pricing Model Overview</h3>
+    <p style="margin:0;">{{ service.pricing_model }}</p>
+  </section>
+</div>
+
+<div class="grid grid-2" style="margin-bottom:1.25rem;">
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.1rem;">Prerequisites &amp; Step-by-Step Implementation</h2>
+    <h3 style="font-size:0.95rem;margin-bottom:0.3rem;">Prerequisites</h3>
+    <ul>
+      {% for pre in service.prerequisites %}<li>{{ pre }}</li>{% endfor %}
+    </ul>
+    <h3 style="font-size:0.95rem;margin-bottom:0.3rem;">Implementation Steps</h3>
+    <ol style="margin-bottom:0;">
+      {% for step in service.implementation_steps %}<li>{{ step }}</li>{% endfor %}
+    </ol>
+  </section>
+
+  <section class="card" data-tab-group>
+    <h2 style="margin-top:0;font-size:1.1rem;">Code Examples</h2>
+    <div class="tab-buttons">
+      {% if service.python_example %}
+      <button type="button" class="tab-btn active" data-tab-target="py-code-panel">Python</button>
+      {% endif %}
+      {% if service.csharp_example %}
+      <button type="button" class="tab-btn {% if not service.python_example %}active{% endif %}" data-tab-target="cs-code-panel">C# (.NET)</button>
+      {% endif %}
+    </div>
+    {% if service.python_example %}
+    <div class="tab-panel active" id="py-code-panel">
+      <div class="code-block-wrap">
+        <div class="code-toolbar">
+          <span>Python Example</span>
+          <button type="button" class="copy-btn">Copy</button>
+        </div>
+        <pre class="code-pre"><code>{{ service.python_example }}</code></pre>
+      </div>
+    </div>
+    {% endif %}
+    {% if service.csharp_example %}
+    <div class="tab-panel {% if not service.python_example %}active{% endif %}" id="cs-code-panel">
+      <div class="code-block-wrap">
+        <div class="code-toolbar">
+          <span>C# Example</span>
+          <button type="button" class="copy-btn">Copy</button>
+        </div>
+        <pre class="code-pre"><code>{{ service.csharp_example }}</code></pre>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+</div>
+
+<div class="grid grid-2">
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.1rem;">Official Training Video</h2>
+    {% if related_video and related_video.video_available %}
+      <div class="video-frame-wrap" style="margin-bottom:0.75rem;">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/{{ related_video.youtube_id }}"
+          title="{{ related_video.title }}"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p style="margin:0 0 0.4rem;"><strong>{{ related_video.title }}</strong> — {{ related_video.channel }}</p>
+      <a href="{{ related_video.official_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Watch on YouTube ↗</a>
+    {% else %}
+      <div class="video-unavailable">
+        <p style="margin:0 0 0.5rem;">
+          <strong>Embedded Video Unavailable:</strong> No directly verified embeddable YouTube video ID is pinned for this individual service card.
+        </p>
+        <p style="margin:0 0 0.75rem;color:var(--text-secondary);font-size:0.88rem;">
+          To avoid fabricated video IDs, please use the verified official documentation or official vendor channel below:
+        </p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a href="{{ service.official_docs_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Official Documentation ↗</a>
+          <a href="{{ service.official_training_video_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Official Vendor Channel ↗</a>
+        </div>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.1rem;">Interview Q&amp;A, Practical Assignment &amp; Future Relevance</h2>
+    {% for qa in service.interview_questions %}
+    <details style="margin-bottom:0.6rem;padding:0.6rem 0.75rem;background:var(--bg-subtle);border-radius:var(--radius-sm);">
+      <summary style="cursor:pointer;font-weight:600;">{{ qa.question }}</summary>
+      <p style="margin:0.5rem 0 0;font-size:0.88rem;color:var(--text-secondary);">{{ qa.answer }}</p>
+    </details>
+    {% endfor %}
+    <h3 style="font-size:0.95rem;margin:0.85rem 0 0.25rem;">Practical Assignment</h3>
+    <p style="margin:0;">{{ service.practical_assignment }}</p>
+    <h3 style="font-size:0.95rem;margin:0.75rem 0 0.25rem;">Future Relevance</h3>
+    <p style="margin:0;">{{ service.future_relevance }}</p>
+  </section>
+</div>
+{% endblock %}

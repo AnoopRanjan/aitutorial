@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Glossary — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="hero-card" style="padding:1.65rem 1.85rem;">
+  <div class="badge-row" style="margin-bottom:0.6rem;">
+    <span class="badge badge-ai_tools">Reference Dictionary</span>
+    <span class="badge badge-neutral">{{ terms|length }} Terms</span>
+  </div>
+  <h1 class="hero-title" style="font-size:1.85rem;">AI &amp; Cloud Architecture Glossary</h1>
+  <p class="hero-subtitle" style="margin-bottom:0;">
+    Clear beginner-friendly definitions paired with enterprise architecture context across cloud platforms, agentic protocols, RAG, and DevSecOps.
+  </p>
+</section>
+
+<form class="filter-bar" method="get">
+  <input type="search" name="q" value="{{ query }}" class="filter-input" placeholder="Search glossary terms..." aria-label="Search glossary" />
+  <select name="category" class="filter-select" aria-label="Category filter">
+    <option value="all" {% if selected_category == 'all' %}selected{% endif %}>All Categories</option>
+    {% for cat in categories %}
+    <option value="{{ cat }}" {% if selected_category|lower == cat|lower %}selected{% endif %}>{{ cat }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+  <a href="{{ url_for('web.glossary') }}" class="btn btn-outline btn-sm">Reset</a>
+</form>
+
+<div class="grid grid-2">
+  {% for item in terms %}
+  <article class="card" id="{{ item.id }}">
+    <div class="badge-row" style="margin-bottom:0.4rem;">
+      <span class="badge badge-ai_tools">{{ item.category }}</span>
+    </div>
+    <h2 style="margin:0 0 0.35rem;font-size:1.08rem;">{{ item.term }}</h2>
+    <p style="margin:0 0 0.5rem;">{{ item.definition }}</p>
+    <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);"><strong>Enterprise Context:</strong> {{ item.enterprise_note }}</p>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

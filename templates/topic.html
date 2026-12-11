@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.title }} — {{ app_name }}{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+{% endblock %}
+
+{% block content %}
+<section class="hero-card" style="padding:1.65rem 1.85rem;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;">
+    <div>
+      <div class="badge-row" style="margin-bottom:0.55rem;">
+        <span class="badge badge-ai_tools">{{ topic.section_group }}</span>
+        <span class="badge badge-neutral">{{ topic.difficulty|capitalize }}</span>
+      </div>
+      <h1 class="hero-title" style="font-size:1.85rem;">{{ topic.title }}</h1>
+      <p class="hero-subtitle" style="margin-bottom:0;">{{ topic.summary }}</p>
+    </div>
+    <div style="display:flex;gap:0.5rem;">
+      <button type="button" class="btn btn-outline btn-sm" data-bookmark-id="topic-{{ topic.slug }}">☆ Bookmark</button>
+      <button type="button" class="btn btn-outline btn-sm" data-complete-id="topic-{{ topic.slug }}">Mark Complete</button>
+    </div>
+  </div>
+</section>
+
+<div class="grid grid-2" style="margin-bottom:1.25rem;">
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.1rem;">Beginner-Friendly Foundation</h2>
+    <p>{{ topic.beginner_overview }}</p>
+    <h2 style="font-size:1.1rem;margin-top:1rem;">Enterprise Architecture Deep Dive</h2>
+    <p style="margin-bottom:0;">{{ topic.enterprise_architecture }}</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.1rem;">Reference Architecture Diagram</h2>
+    <div class="diagram-box">
+      <div class="mermaid">{{ topic.mermaid_diagram }}</div>
+    </div>
+    <h3 style="font-size:0.95rem;margin-bottom:0.35rem;">Recommended Stack Across Clouds</h3>
+    <div class="badge-row">
+      {% for tool in topic.recommended_stack %}
+      <span class="badge badge-neutral">{{ tool }}</span>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<div class="grid grid-2" style="margin-bottom:1.25rem;">
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.1rem;">Implementation Blueprint &amp; Guardrails</h2>
+    <ul>
+      {% for step in topic.implementation_steps %}<li>{{ step }}</li>{% endfor %}
+    </ul>
+    <h3 style="font-size:0.95rem;margin-bottom:0.3rem;">Security &amp; Governance</h3>
+    <p style="margin:0;color:var(--text-secondary);">{{ topic.security_controls }}</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0;font-size:1.1rem;">Practical Code Pattern</h2>
+    <div class="code-block-wrap">
+      <div class="code-toolbar">
+        <span>{{ topic.code_language }}</span>
+        <button type="button" class="copy-btn">Copy</button>
+      </div>
+      <pre class="code-pre"><code>{{ topic.code_snippet }}</code></pre>
+    </div>
+  </section>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0;font-size:1.05rem;">Explore Related SDLC Engineering Modules</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+    {% for t in all_topics %}
+    <a href="{{ url_for('web.topic_detail', slug=t.slug) }}"
+       class="btn btn-sm {{ 'btn-primary' if t.slug == topic.slug else 'btn-outline' }}">
+      {{ t.title }}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

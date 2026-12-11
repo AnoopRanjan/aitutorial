@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Real-World Projects — {{ app_name }}{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+{% endblock %}
+
+{% block content %}
+<section class="hero-card" style="padding:1.65rem 1.85rem;">
+  <div class="badge-row" style="margin-bottom:0.6rem;">
+    <span class="badge badge-ai_tools">18 Hands-On Architectures</span>
+    <span class="badge badge-ga">Production Blueprints</span>
+  </div>
+  <h1 class="hero-title" style="font-size:1.85rem;">Real-World Enterprise AI Projects</h1>
+  <p class="hero-subtitle" style="margin-bottom:0;">
+    End-to-end project tutorials featuring architecture diagrams, prerequisites, code examples, deployment instructions, cost considerations, and official references.
+  </p>
+</section>
+
+<form class="filter-bar" method="get">
+  <input type="search" name="q" value="{{ query }}" class="filter-input" placeholder="Search projects by title or stack..." aria-label="Search projects" />
+  <select name="provider" class="filter-select" aria-label="Cloud filter">
+    <option value="all" {% if selected_provider == 'all' %}selected{% endif %}>All Clouds</option>
+    <option value="azure" {% if selected_provider == 'azure' %}selected{% endif %}>Microsoft Azure</option>
+    <option value="aws" {% if selected_provider == 'aws' %}selected{% endif %}>Amazon AWS</option>
+    <option value="gcp" {% if selected_provider == 'gcp' %}selected{% endif %}>Google Cloud</option>
+  </select>
+  <select name="difficulty" class="filter-select" aria-label="Difficulty filter">
+    <option value="all" {% if selected_difficulty == 'all' %}selected{% endif %}>All Levels</option>
+    <option value="beginner" {% if selected_difficulty == 'beginner' %}selected{% endif %}>Beginner</option>
+    <option value="intermediate" {% if selected_difficulty == 'intermediate' %}selected{% endif %}>Intermediate</option>
+    <option value="advanced" {% if selected_difficulty == 'advanced' %}selected{% endif %}>Advanced</option>
+  </select>
+  <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+  <a href="{{ url_for('web.projects') }}" class="btn btn-outline btn-sm">Reset</a>
+</form>
+
+<div style="display:flex;flex-direction:column;gap:1.25rem;">
+  {% for proj in projects %}
+  <article class="card" id="{{ proj.id }}">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.75rem;">
+      <div>
+        <div class="badge-row" style="margin-bottom:0.4rem;">
+          <span class="badge badge-ai_tools">Project {{ proj.number }}</span>
+          {% for c in proj.clouds %}
+          <span class="badge badge-{{ c|lower }}">{{ c }}</span>
+          {% endfor %}
+          <span class="badge badge-neutral">{{ proj.difficulty|capitalize }}</span>
+        </div>
+        <h2 style="margin:0;font-size:1.25rem;">{{ proj.title }}</h2>
+      </div>
+      <div style="display:flex;gap:0.4rem;">
+        <button type="button" class="btn btn-outline btn-sm" data-bookmark-id="{{ proj.id }}">☆ Bookmark</button>
+        <button type="button" class="btn btn-outline btn-sm" data-complete-id="{{ proj.id }}">Mark Complete</button>
+      </div>
+    </div>
+
+    <p style="margin:0 0 0.9rem;color:var(--text-secondary);">{{ proj.summary }}</p>
+
+    <div class="grid grid-2" style="gap:1rem;">
+      <div>
+        <h3 style="font-size:0.95rem;margin:0 0 0.35rem;">Architecture Diagram</h3>
+        <div class="diagram-box">
+          <div class="mermaid">{{ proj.architecture_diagram }}</div>
+        </div>
+        <h3 style="font-size:0.95rem;margin:0.75rem 0 0.3rem;">Prerequisites &amp; Stack</h3>
+        <div class="badge-row" style="margin-bottom:0.5rem;">
+          {% for s in proj.stack %}<span class="badge badge-neutral">{{ s }}</span>{% endfor %}
+        </div>
+        <ul style="margin:0;padding-left:1.15rem;font-size:0.88rem;">
+          {% for pre in proj.prerequisites %}<li>{{ pre }}</li>{% endfor %}
+        </ul>
+      </div>
+
+      <div>
+        <h3 style="font-size:0.95rem;margin:0 0 0.35rem;">Implementation Steps</h3>
+        <ol style="margin:0 0 0.75rem;padding-left:1.2rem;font-size:0.88rem;">
+          {% for step in proj.implementation_steps %}<li>{{ step }}</li>{% endfor %}
+        </ol>
+        <div class="code-block-wrap">
+          <div class="code-toolbar">
+            <span>Reference Snippet</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre class="code-pre"><code>{{ proj.code_example }}</code></pre>
+        </div>
+        <p style="margin:0.5rem 0 0.3rem;font-size:0.86rem;"><strong>Deployment:</strong> {{ proj.deployment_instructions }}</p>
+        <p style="margin:0 0 0.5rem;font-size:0.86rem;"><strong>Cost Considerations:</strong> {{ proj.cost_considerations }}</p>
+        <a href="{{ proj.official_resource_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Official Documentation ↗</a>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

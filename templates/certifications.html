@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Certification Roadmap — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="hero-card" style="padding:1.65rem 1.85rem;">
+  <div class="badge-row" style="margin-bottom:0.6rem;">
+    <span class="badge badge-azure">Azure</span>
+    <span class="badge badge-aws">AWS</span>
+    <span class="badge badge-gcp">Google Cloud</span>
+  </div>
+  <h1 class="hero-title" style="font-size:1.85rem;">Verified Cloud &amp; AI Certification Roadmap</h1>
+  <p class="hero-subtitle" style="margin-bottom:0;">
+    Current official role-based credentials across Microsoft Azure, Amazon AWS, and Google Cloud—explicitly noting retired exams (such as Azure AI-102/AI-900 updates and AWS MLS-C01) and their current replacements.
+  </p>
+</section>
+
+<div class="filter-bar">
+  <a href="{{ url_for('web.certifications') }}" class="btn btn-sm {{ 'btn-primary' if selected_provider == 'all' else 'btn-outline' }}">All Providers</a>
+  <a href="{{ url_for('web.certifications', provider='azure') }}" class="btn btn-sm {{ 'btn-primary' if selected_provider == 'azure' else 'btn-outline' }}">Microsoft Azure</a>
+  <a href="{{ url_for('web.certifications', provider='aws') }}" class="btn btn-sm {{ 'btn-primary' if selected_provider == 'aws' else 'btn-outline' }}">Amazon AWS</a>
+  <a href="{{ url_for('web.certifications', provider='gcp') }}" class="btn btn-sm {{ 'btn-primary' if selected_provider == 'gcp' else 'btn-outline' }}">Google Cloud</a>
+</div>
+
+<div class="grid grid-2">
+  {% for cert in certifications %}
+  <article class="card card-{{ cert.provider }}">
+    <div class="badge-row" style="margin-bottom:0.5rem;">
+      <span class="badge badge-{{ cert.provider }}">{{ cert.provider_label }}</span>
+      <span class="badge badge-neutral">{{ cert.code }}</span>
+      <span class="badge badge-{{ cert.status_code }}">{{ cert.status }}</span>
+      <span class="badge badge-neutral">{{ cert.level }}</span>
+    </div>
+    <h2 style="margin:0 0 0.4rem;font-size:1.12rem;">{{ cert.name }}</h2>
+    <p style="margin:0 0 0.65rem;color:var(--text-secondary);font-size:0.9rem;">{{ cert.description }}</p>
+    <p style="margin:0 0 0.6rem;font-size:0.85rem;"><strong>Prerequisites / Notes:</strong> {{ cert.prerequisites }}</p>
+    <h3 style="font-size:0.88rem;margin:0 0 0.3rem;">Core Exam Domains</h3>
+    <ul style="margin:0 0 0.85rem;padding-left:1.15rem;font-size:0.86rem;">
+      {% for domain in cert.domains %}<li>{{ domain }}</li>{% endfor %}
+    </ul>
+    <a href="{{ cert.official_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Official Certification Page ↗</a>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Future Technologies — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="hero-card" style="padding:1.65rem 1.85rem;">
+  <div class="badge-row" style="margin-bottom:0.6rem;">
+    <span class="badge badge-ai_tools">29 Emerging &amp; Current Technologies</span>
+    <span class="badge badge-ga">GA vs Preview vs Experimental vs Prediction</span>
+  </div>
+  <h1 class="hero-title" style="font-size:1.85rem;">Future AI &amp; Cloud Engineering Technologies</h1>
+  <p class="hero-subtitle" style="margin-bottom:0;">
+    Objective technical evaluation distinguishing Generally Available (GA) capabilities, vendor previews, active experimental research, and forward-looking industry predictions without hype.
+  </p>
+</section>
+
+<form class="filter-bar" method="get">
+  <select name="maturity" class="filter-select" aria-label="Maturity filter">
+    <option value="all" {% if selected_maturity == 'all' %}selected{% endif %}>All Maturity Levels</option>
+    <option value="ga" {% if selected_maturity == 'ga' %}selected{% endif %}>Generally Available (GA)</option>
+    <option value="preview" {% if selected_maturity == 'preview' %}selected{% endif %}>Preview / Early Rollout</option>
+    <option value="experimental" {% if selected_maturity == 'experimental' %}selected{% endif %}>Experimental Research</option>
+    <option value="prediction" {% if selected_maturity == 'prediction' %}selected{% endif %}>Future Prediction</option>
+  </select>
+  <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+  <a href="{{ url_for('web.future') }}" class="btn btn-outline btn-sm">Reset</a>
+</form>
+
+<div class="grid grid-3">
+  {% for item in technologies %}
+  <article class="card card-interactive card-ai_tools" id="{{ item.id }}">
+    <div class="badge-row" style="margin-bottom:0.5rem;">
+      {% if item.maturity_code == 'ga' %}
+      <span class="badge badge-ga">{{ item.maturity }}</span>
+      {% elif item.maturity_code == 'preview' %}
+      <span class="badge badge-preview">{{ item.maturity }}</span>
+      {% elif item.maturity_code == 'experimental' %}
+      <span class="badge badge-ai_tools">{{ item.maturity }}</span>
+      {% else %}
+      <span class="badge badge-neutral">{{ item.maturity }}</span>
+      {% endif %}
+      <span class="badge badge-neutral">{{ item.category }}</span>
+    </div>
+    <h2 style="margin:0 0 0.4rem;font-size:1.08rem;">{{ item.name }}</h2>
+    <p style="margin:0 0 0.6rem;font-size:0.88rem;color:var(--text-secondary);">{{ item.summary }}</p>
+    <p style="margin:0;font-size:0.84rem;"><strong>Enterprise Impact:</strong> {{ item.enterprise_impact }}</p>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

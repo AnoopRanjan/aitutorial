@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}Home — {{ app_name }}{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+  <div class="hero-eyebrow">Enterprise AI Cloud Architecture • Light-First Educational Platform</div>
+  <h1 class="hero-title">{{ app_name }}</h1>
+  <p class="hero-subtitle">
+    <strong>{{ app_tagline }}.</strong> Master how AI automates the complete 20-stage software development lifecycle—from business requirements and frontend generation to Python APIs, databases, DevSecOps, multi-cloud deployment, and AIOps across Microsoft Azure, Amazon AWS, Google Cloud, and Independent AI ecosystems.
+  </p>
+  <div class="hero-actions">
+    <a href="{{ url_for('web.roadmap') }}" class="btn btn-primary">Start 100-Hour Roadmap</a>
+    <a href="{{ url_for('web.sdlc') }}" class="btn btn-outline">Explore 20-Stage Automated SDLC</a>
+    <a href="{{ url_for('web.comparison') }}" class="btn btn-outline">Multi-Cloud Comparison</a>
+    <a href="{{ url_for('web.projects') }}" class="btn btn-outline">18 Real-World Projects</a>
+  </div>
+</section>
+
+<section class="grid grid-4" style="margin-bottom:1.5rem;">
+  <a href="{{ url_for('web.azure') }}" class="card card-interactive card-azure" style="color:inherit;text-decoration:none;">
+    <div class="stat-label" style="color:var(--azure);">Microsoft Azure</div>
+    <div class="stat-value">{{ summary.counts.azure }}</div>
+    <div style="font-size:0.86rem;color:var(--text-secondary);">Foundry, OpenAI, Agent Framework, Fabric, AKS &amp; DevSecOps</div>
+  </a>
+  <a href="{{ url_for('web.aws') }}" class="card card-interactive card-aws" style="color:inherit;text-decoration:none;">
+    <div class="stat-label" style="color:var(--aws);">Amazon AWS</div>
+    <div class="stat-value">{{ summary.counts.aws }}</div>
+    <div style="font-size:0.86rem;color:var(--text-secondary);">Bedrock, AgentCore, Nova, Strands SDK, Kiro, Lambda &amp; CDK</div>
+  </a>
+  <a href="{{ url_for('web.gcp') }}" class="card card-interactive card-gcp" style="color:inherit;text-decoration:none;">
+    <div class="stat-label" style="color:var(--gcp);">Google Cloud</div>
+    <div class="stat-value">{{ summary.counts.gcp }}</div>
+    <div style="font-size:0.86rem;color:var(--text-secondary);">Vertex AI, Gemini, ADK, Agent Engine, Antigravity &amp; Cloud Run</div>
+  </a>
+  <a href="{{ url_for('web.ai_tools') }}" class="card card-interactive card-ai_tools" style="color:inherit;text-decoration:none;">
+    <div class="stat-label" style="color:var(--ai-purple);">Independent AI</div>
+    <div class="stat-value">{{ summary.counts.ai_tools }}</div>
+    <div style="font-size:0.86rem;color:var(--text-secondary);">Coding Agents, Frameworks, MCP/A2A, Vector DBs &amp; AIOps</div>
+  </a>
+</section>
+
+<section class="grid grid-2" style="margin-bottom:1.5rem;">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+      <h2 style="margin:0;font-size:1.15rem;">Interactive Learning Dashboard</h2>
+      <a href="{{ url_for('web.quiz') }}" class="btn btn-outline btn-sm">Take Assessment</a>
+    </div>
+    <div class="grid grid-2" style="margin-bottom:1rem;">
+      <div style="background:var(--bg-subtle);padding:0.85rem;border-radius:var(--radius-sm);">
+        <div class="stat-label">Completed Modules</div>
+        <div class="stat-value" id="dashboard-completed-count">0</div>
+      </div>
+      <div style="background:var(--bg-subtle);padding:0.85rem;border-radius:var(--radius-sm);">
+        <div class="stat-label">Bookmarked Items</div>
+        <div class="stat-value" id="dashboard-bookmark-count">0</div>
+      </div>
+    </div>
+    <h3 style="margin:0 0 0.45rem;font-size:0.95rem;">Your Saved Bookmarks</h3>
+    <div id="dashboard-bookmarks-list" style="display:flex;flex-wrap:wrap;gap:0.4rem;"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Verified Curriculum Coverage ({{ summary.counts.total_services }} Services &amp; Tools)</h2>
+    <canvas
+      id="catalogue-chart"
+      height="155"
+      data-azure="{{ summary.counts.azure }}"
+      data-aws="{{ summary.counts.aws }}"
+      data-gcp="{{ summary.counts.gcp }}"
+      data-ai="{{ summary.counts.ai_tools }}"
+    ></canvas>
+  </div>
+</section>
+
+<section class="card" style="margin-bottom:1.5rem;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+    <div>
+      <h2 style="margin:0;font-size:1.15rem;">AI-Automated Software Development Lifecycle (Stages 1–20)</h2>
+      <p style="margin:0.2rem 0 0;color:var(--text-secondary);font-size:0.9rem;">
+        Beginner-friendly foundations paired with enterprise human-in-the-loop architecture gates.
+      </p>
+    </div>
+    <a href="{{ url_for('web.sdlc') }}" class="btn btn-primary btn-sm">View All 20 Stages</a>
+  </div>
+  <div class="diagram-box">
+    <div class="mermaid">
+flowchart LR
+  S1["1-3. Requirements &amp; Architecture"] --> S2["4-6. UI/UX, Frontend &amp; Python API"]
+  S2 --> S3["7-11. DB, Auth, GenAI, RAG &amp; Agents"]
+  S3 --> S4["12-14. Tests, AI Review &amp; Security"]
+  S4 --> G1{"Human Gate: Security &amp; Infra"}
+  G1 --> S5["15-18. IaC, Git, CI &amp; Cloud Deploy"]
+  S5 --> S6["19-20. AIOps &amp; Remediation"]
+    </div>
+  </div>
+  <div class="grid grid-3" style="margin-top:0.85rem;">
+    {% for stage in sdlc_preview %}
+    <a href="{{ url_for('web.sdlc') }}#{{ stage.id }}" class="card card-interactive" style="color:inherit;text-decoration:none;padding:0.95rem;">
+      <div class="badge-row" style="margin-bottom:0.4rem;">
+        <span class="badge badge-ai_tools">Stage {{ stage.stage_number }}</span>
+        {% if stage.human_approval_required %}
+        <span class="badge badge-preview">Human Gate</span>
+        {% endif %}
+      </div>
+      <strong style="display:block;margin-bottom:0.25rem;">{{ stage.title }}</strong>
+      <span style="font-size:0.84rem;color:var(--text-secondary);">{{ stage.purpose }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section style="margin-bottom:1.5rem;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+    <h2 style="margin:0;font-size:1.2rem;">Featured Official Training Videos</h2>
+    <a href="{{ url_for('web.videos') }}" class="btn btn-outline btn-sm">Open Video Library ({{ summary.counts.videos_total }})</a>
+  </div>
+  <div class="grid grid-3">
+    {% for video in featured_videos %}
+    <div class="card">
+      <div class="video-frame-wrap" style="margin-bottom:0.75rem;">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/{{ video.youtube_id }}"
+          title="{{ video.title }}"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="badge-row" style="margin-bottom:0.4rem;">
+        <span class="badge badge-{{ video.provider }}">{{ video.channel }}</span>
+        <span class="badge badge-neutral">{{ video.difficulty|capitalize }}</span>
+      </div>
+      <h3 style="margin:0 0 0.35rem;font-size:0.98rem;">{{ video.title }}</h3>
+      <a href="{{ video.official_url }}" target="_blank" rel="noopener noreferrer" style="font-size:0.83rem;">Watch on YouTube ↗</a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+    <h2 style="margin:0;font-size:1.2rem;">Featured Real-World Enterprise Projects</h2>
+    <a href="{{ url_for('web.projects') }}" class="btn btn-outline btn-sm">Explore All {{ summary.counts.projects }} Projects</a>
+  </div>
+  <div class="grid grid-3">
+    {% for proj in featured_projects %}
+    <div class="card card-interactive">
+      <div class="badge-row" style="margin-bottom:0.45rem;">
+        {% for c in proj.clouds %}
+        <span class="badge badge-{{ c|lower }}">{{ c }}</span>
+        {% endfor %}
+        <span class="badge badge-neutral">{{ proj.difficulty|capitalize }}</span>
+      </div>
+      <h3 style="margin:0 0 0.4rem;font-size:1rem;">{{ proj.number }}. {{ proj.title }}</h3>
+      <p style="margin:0 0 0.75rem;font-size:0.86rem;color:var(--text-secondary);">{{ proj.summary }}</p>
+      <a href="{{ url_for('web.projects') }}#{{ proj.id }}" class="btn btn-outline btn-sm">View Architecture &amp; Steps</a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
