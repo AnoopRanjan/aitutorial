@@ -39,6 +39,8 @@ def handle_validation_error(err: ValidationError):
 
 @web_bp.route("/videos")
 def videos():
+    if (PUBLIC_DIR / "videos.html").exists():
+        return send_from_directory(PUBLIC_DIR, "videos.html")
     provider = request.args.get("provider", "all")
     category = request.args.get("category", "all")
     difficulty = request.args.get("difficulty", "all")
@@ -79,6 +81,7 @@ STATIC_PAGE_MAP = {
     "/interview": "interview.html",
     "/certifications": "certifications.html",
     "/comparison": "comparison.html",
+    "/videos": "videos.html",
     "/quiz": "quiz.html",
     "/glossary": "glossary.html",
     "/reports": "reports.html",

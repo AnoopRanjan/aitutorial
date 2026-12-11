@@ -29,6 +29,7 @@ STATIC_PAGES = [
     ("interview.html", "interview", "Interview Preparation", "Scenario-driven AI & Cloud Architect interview preparation.", False, False, False),
     ("certifications.html", "certifications", "Certification Roadmap", "Verified Azure, AWS, and Google Cloud certification paths.", False, False, False),
     ("comparison.html", "comparison", "Cloud Service Comparison", "21-category Multi-Cloud comparison matrix across Azure, AWS, GCP, and Independent tools.", False, False, False),
+    ("videos.html", "videos", "Official Video Library", "Step-by-step official AI Cloud & Forward Deployed Engineer video courses.", False, False, False),
     ("quiz.html", "quiz", "Quizzes & Assessments", "Interactive assessments across cloud and AI architecture.", False, False, True),
     ("glossary.html", "glossary", "Glossary", "AI and Cloud Architecture terminology reference dictionary.", False, False, False),
     ("reports.html", "reports", "Verification & Readiness", "Content coverage and deployment readiness report.", False, False, False),

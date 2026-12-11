@@ -869,6 +869,146 @@
     paint();
   }
 
+  async function renderVideos(root) {
+    const videos = await loadJson("videos.json");
+    const categories = [...new Set(videos.map((v) => v.category).filter(Boolean))].sort();
+    const stepMap = new Map();
+    videos.forEach((v) => {
+      if (v.step_number && v.step_label && !stepMap.has(v.step_number)) {
+        stepMap.set(v.step_number, v.step_label);
+      }
+    });
+    const stepOptions = [...stepMap.entries()].sort((a, b) => a[0] - b[0]);
+
+    const params = new URLSearchParams(window.location.search);
+    let q = params.get("q") || "";
+    let selStep = params.get("step") || "all";
+    let selProv = params.get("provider") || "all";
+    let selCat = params.get("category") || "all";
+    let selDiff = params.get("difficulty") || "all";
+
+    function paint() {
+      const ql = q.trim().toLowerCase();
+      const filtered = videos
+        .filter((v) => {
+          if (selStep !== "all" && String(v.step_number) !== String(selStep)) return false;
+          if (selProv !== "all" && (v.provider || "").toLowerCase() !== selProv.toLowerCase()) return false;
+          if (selCat !== "all" && (v.category || "").toLowerCase() !== selCat.toLowerCase()) return false;
+          if (selDiff !== "all" && (v.difficulty || "").toLowerCase() !== selDiff.toLowerCase()) return false;
+          if (ql) {
+            const blob = `${v.title} ${v.channel} ${v.technology} ${v.learning_goal || ""} ${v.step_label || ""}`.toLowerCase();
+            if (!blob.includes(ql)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => (a.step_number || 99) - (b.step_number || 99));
+
+      root.innerHTML = `
+        <section class="hero-card" style="padding:1.65rem 1.85rem;">
+          <div class="badge-row" style="margin-bottom:0.6rem;">
+            <span class="badge badge-ai_tools">Fresher → AI Forward Deployed Engineer</span>
+            <span class="badge badge-ga">JSON DB (/data/videos.json)</span>
+            <span class="badge badge-neutral">${filtered.length} of ${videos.length} Verified Courses</span>
+          </div>
+          <h1 class="hero-title" style="font-size:1.85rem;">Step-by-Step Official AI Engineering Video Library</h1>
+          <p class="hero-subtitle" style="margin-bottom:0.85rem;">
+            Follow Steps 1–7 in order to go from beginner to full-stack <strong>AI Forward Deployed Engineer</strong>—automating Frontend creation, Python Backend APIs, Agentic AI/MCP, <strong>SonarQube code smell &amp; compatibility checks</strong>, Playwright E2E, CI/CD, and AIOps observability.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+            <button type="button" class="btn btn-sm ${selStep === "all" ? "btn-primary" : "btn-outline"}" data-vstep="all">All 7 Steps</button>
+            ${stepOptions
+              .map(
+                ([num, label]) =>
+                  `<button type="button" class="btn btn-sm ${String(selStep) === String(num) ? "btn-primary" : "btn-outline"}" data-vstep="${num}">${esc(label)}</button>`
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <div class="filter-bar">
+          <input id="vid-q" type="search" value="${esc(q)}" class="filter-input" placeholder="Search video title, SonarQube, Playwright, Frontend, CI/CD..." />
+          <select id="vid-step" class="filter-select">
+            <option value="all" ${selStep === "all" ? "selected" : ""}>All 7 Steps</option>
+            ${stepOptions.map(([num, label]) => `<option value="${num}" ${String(selStep) === String(num) ? "selected" : ""}>${esc(label)}</option>`).join("")}
+          </select>
+          <select id="vid-prov" class="filter-select">
+            <option value="all">All Providers</option>
+            <option value="azure" ${selProv === "azure" ? "selected" : ""}>Microsoft Azure</option>
+            <option value="aws" ${selProv === "aws" ? "selected" : ""}>Amazon AWS</option>
+            <option value="gcp" ${selProv === "gcp" ? "selected" : ""}>Google Cloud</option>
+            <option value="ai_tools" ${selProv === "ai_tools" ? "selected" : ""}>Independent AI &amp; DevOps</option>
+          </select>
+          <select id="vid-cat" class="filter-select">
+            <option value="all">All Categories</option>
+            ${categories.map((c) => `<option value="${esc(c)}" ${selCat.toLowerCase() === c.toLowerCase() ? "selected" : ""}>${esc(c)}</option>`).join("")}
+          </select>
+          <select id="vid-diff" class="filter-select">
+            <option value="all">All Levels</option>
+            <option value="beginner" ${selDiff === "beginner" ? "selected" : ""}>Beginner</option>
+            <option value="intermediate" ${selDiff === "intermediate" ? "selected" : ""}>Intermediate</option>
+            <option value="advanced" ${selDiff === "advanced" ? "selected" : ""}>Advanced</option>
+          </select>
+          <button type="button" id="vid-reset" class="btn btn-outline btn-sm">Reset</button>
+        </div>
+
+        ${
+          filtered.length === 0
+            ? '<div class="card"><h2 style="margin-top:0;">No matching videos found</h2><p style="color:var(--text-secondary);">Try clearing one of the filters.</p></div>'
+            : `<div class="grid grid-3">${filtered
+                .map(
+                  (v) => `
+                <article class="card card-${esc(v.provider)}">
+                  ${
+                    v.video_available && v.youtube_id
+                      ? `<div class="video-frame-wrap" style="margin-bottom:0.8rem;">
+                           <iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube_id)}" title="${esc(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                         </div>`
+                      : `<div class="video-unavailable" style="margin-bottom:0.8rem;">
+                           <span class="badge badge-preview" style="margin-bottom:0.4rem;">Video Unavailable for Embed</span>
+                           <p style="margin:0;font-size:0.84rem;color:var(--text-secondary);">Open the official vendor channel directly.</p>
+                         </div>`
+                  }
+                  <div class="badge-row" style="margin-bottom:0.45rem;">
+                    ${v.step_label ? `<span class="badge badge-ga">${esc(v.step_label)}</span>` : ""}
+                    <span class="badge badge-${esc(v.provider)}">${esc(v.channel)}</span>
+                    <span class="badge badge-neutral">${esc(cap(v.difficulty))}</span>
+                  </div>
+                  <h2 style="margin:0 0 0.35rem;font-size:1.02rem;">${esc(v.title)}</h2>
+                  ${v.learning_goal ? `<p style="margin:0 0 0.45rem;font-size:0.85rem;color:var(--text-secondary);">${esc(v.learning_goal)}</p>` : ""}
+                  <p style="margin:0 0 0.55rem;font-size:0.8rem;color:var(--text-muted);">
+                    <strong>Tool:</strong> ${esc(v.technology)} • <strong>Duration:</strong> ${esc(v.duration || "Official Video")}
+                  </p>
+                  <a href="${esc(v.official_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Watch on YouTube ↗</a>
+                </article>`
+                )
+                .join("")}</div>`
+        }
+      `;
+
+      root.querySelectorAll("[data-vstep]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          selStep = btn.getAttribute("data-vstep") || "all";
+          paint();
+        })
+      );
+      document.getElementById("vid-q").addEventListener("input", (e) => {
+        q = e.target.value;
+        paint();
+        keepFocus("vid-q", q.length);
+      });
+      document.getElementById("vid-step").addEventListener("change", (e) => { selStep = e.target.value; paint(); });
+      document.getElementById("vid-prov").addEventListener("change", (e) => { selProv = e.target.value; paint(); });
+      document.getElementById("vid-cat").addEventListener("change", (e) => { selCat = e.target.value; paint(); });
+      document.getElementById("vid-diff").addEventListener("change", (e) => { selDiff = e.target.value; paint(); });
+      document.getElementById("vid-reset").addEventListener("click", () => {
+        q = ""; selStep = "all"; selProv = "all"; selCat = "all"; selDiff = "all";
+        paint();
+      });
+      finishRender();
+    }
+    paint();
+  }
+
   async function renderReports(root) {
     const [az, aws, gcp, ai, sdlc, topics, projects, future, comp, roadmap, videos, certs, iq, gloss, quizzes] = await Promise.all([
       loadJson("azure.json"),
@@ -949,6 +1089,7 @@
       else if (pageType === "certifications") await renderCertifications(root);
       else if (pageType === "quiz") await renderQuiz(root);
       else if (pageType === "glossary") await renderGlossary(root);
+      else if (pageType === "videos") await renderVideos(root);
       else if (pageType === "reports") await renderReports(root);
       finishRender();
     } catch (err) {

@@ -103,3 +103,16 @@ def test_api_search_roadmap_compare_videos_projects_and_quiz(client):
     graded = quiz_submit.get_json()
     assert graded["score_percent"] == 100.0
     assert graded["passed"] is True
+
+
+def test_vercel_mode_api_index_videos_and_health(monkeypatch):
+    monkeypatch.setenv("VERCEL", "1")
+    from api.index import create_app as create_vercel_app
+
+    v_app = create_vercel_app()
+    with v_app.test_client() as vc:
+        assert vc.get("/api/health").status_code == 200
+        v_resp = vc.get("/videos")
+        assert v_resp.status_code == 200
+        assert v_resp.get_data(as_text=True).count("youtube-nocookie.com/embed/") == 33
+        assert vc.get("/api/videos").status_code == 200

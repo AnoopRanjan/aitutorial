@@ -56,6 +56,10 @@ def test_videos_page_renders_only_nocookie_embeds(client):
     resp = client.get("/videos")
     assert resp.status_code == 200
     html = resp.get_data(as_text=True)
-    assert "https://www.youtube-nocookie.com/embed/" in html
-    assert "Video Unavailable for Embed" not in html
-    assert "loading=\"lazy\"" in html
+    assert 'data-page="videos"' in html or "youtube-nocookie.com/embed/" in html
+
+    data_resp = client.get("/data/videos.json")
+    assert data_resp.status_code == 200
+    videos = data_resp.get_json()
+    assert len(videos) == 33
+    assert all(v.get("video_available") is True and len(v.get("youtube_id", "")) == 11 for v in videos)

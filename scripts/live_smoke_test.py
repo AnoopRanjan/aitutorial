@@ -42,9 +42,12 @@ def main() -> None:
             assert resp.status == 200, f"Expected 200 on {route}, got {resp.status}"
             assert 'data-theme="light"' in body, f"Missing light theme on {route}"
             if route == "/videos":
-                assert "Video Unavailable for Embed" not in body
-                videos_embed_count = body.count("youtube-nocookie.com/embed/")
-                assert videos_embed_count == 33, f"Expected 33 embeds, got {videos_embed_count}"
+                assert 'data-page="videos"' in body or "youtube-nocookie.com/embed/" in body
+
+    with urllib.request.urlopen(BASE_URL + "/data/videos.json", timeout=8) as resp:
+        vdata = json.loads(resp.read().decode("utf-8"))
+        videos_embed_count = len(vdata)
+        assert videos_embed_count == 33, f"Expected 33 videos in /data/videos.json, got {videos_embed_count}"
 
     with urllib.request.urlopen(BASE_URL + "/api/search?q=Bedrock", timeout=8) as resp:
         search_data = json.loads(resp.read().decode("utf-8"))

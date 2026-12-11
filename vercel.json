@@ -3,20 +3,16 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/videos",
-      "destination": "/api/index"
-    },
-    {
       "source": "/api/(.*)",
       "destination": "/api/index"
     },
     {
       "source": "/service/:id",
-      "destination": "/service.html"
+      "destination": "/service"
     },
     {
       "source": "/topics/:slug",
-      "destination": "/topic.html"
+      "destination": "/topic"
     }
   ]
 }

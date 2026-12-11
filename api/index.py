@@ -2,17 +2,24 @@
 
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
 import sys
 from datetime import datetime, timezone
 from functools import lru_cache
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
-from flask import Flask, abort, jsonify, render_template_string, request, send_from_directory
+try:
+    from flask import Flask, abort, jsonify, render_template_string, request, send_from_directory
+
+    HAS_FLASK = True
+except ImportError:
+    HAS_FLASK = False
 
 API_DIR = Path(__file__).resolve().parent
 ROOT_DIR = API_DIR.parent
@@ -315,11 +322,11 @@ def filter_videos(
 
 
 def create_app() -> Flask:
-    flask_app = Flask(
-        __name__,
-        static_folder=str(PUBLIC_DIR) if PUBLIC_DIR.exists() else None,
-        static_url_path="",
-    )
+    running_on_vercel = bool(os.environ.get("VERCEL"))
+    if not running_on_vercel and PUBLIC_DIR.exists():
+        flask_app = Flask(__name__, static_folder=str(PUBLIC_DIR), static_url_path="")
+    else:
+        flask_app = Flask(__name__)
     flask_app.config["JSON_SORT_KEYS"] = False
 
     @flask_app.after_request
@@ -345,7 +352,10 @@ def create_app() -> Flask:
         return response
 
     @flask_app.route("/videos")
+    @flask_app.route("/api/index")
     def videos_page():
+        if not running_on_vercel and PUBLIC_DIR.exists() and (PUBLIC_DIR / "videos.html").exists():
+            return send_from_directory(PUBLIC_DIR, "videos.html")
         provider = request.args.get("provider", "all")
         category = request.args.get("category", "all")
         difficulty = request.args.get("difficulty", "all")
@@ -442,42 +452,42 @@ def create_app() -> Flask:
             }
         )
 
-    # Optionally attach full local static & catalogue APIs when app/ + public/ exist
-    if str(ROOT_DIR) not in sys.path:
-        sys.path.insert(0, str(ROOT_DIR))
-    try:
-        from app import routes as full_routes
+    # Optionally attach full local static & catalogue APIs when running locally (skip on Vercel)
+    if not running_on_vercel:
+        if str(ROOT_DIR) not in sys.path:
+            sys.path.insert(0, str(ROOT_DIR))
+        try:
+            from app import routes as full_routes
 
-        for rule_path, html_name in full_routes.STATIC_PAGE_MAP.items():
-            if PUBLIC_DIR.exists() and (PUBLIC_DIR / html_name).exists():
-                endpoint = f"static_page_{html_name}"
-                flask_app.add_url_rule(
-                    rule_path,
-                    endpoint=endpoint,
-                    view_func=lambda fn=html_name: send_from_directory(PUBLIC_DIR, fn),
-                )
-        if PUBLIC_DIR.exists():
-            flask_app.add_url_rule("/service/<service_id>", view_func=full_routes.service_detail)
-            flask_app.add_url_rule("/topics/<slug>", view_func=full_routes.topic_detail)
+            for rule_path, html_name in full_routes.STATIC_PAGE_MAP.items():
+                if PUBLIC_DIR.exists() and (PUBLIC_DIR / html_name).exists():
+                    endpoint = f"static_page_{html_name}"
+                    flask_app.add_url_rule(
+                        rule_path,
+                        endpoint=endpoint,
+                        view_func=lambda fn=html_name: send_from_directory(PUBLIC_DIR, fn),
+                    )
+            if PUBLIC_DIR.exists():
+                flask_app.add_url_rule("/service/<service_id>", view_func=full_routes.service_detail)
+                flask_app.add_url_rule("/topics/<slug>", view_func=full_routes.topic_detail)
 
-        flask_app.add_url_rule("/api/services", view_func=full_routes.api_services)
-        flask_app.add_url_rule("/api/services/<provider>", view_func=full_routes.api_services_by_provider)
-        flask_app.add_url_rule("/api/service/<service_id>", view_func=full_routes.api_service_detail)
-        flask_app.add_url_rule("/api/projects", view_func=full_routes.api_projects)
-        flask_app.add_url_rule("/api/search", view_func=full_routes.api_search)
-        flask_app.add_url_rule("/api/roadmap", view_func=full_routes.api_roadmap)
-        flask_app.add_url_rule("/api/compare", view_func=full_routes.api_compare)
-        flask_app.add_url_rule("/api/quiz", view_func=full_routes.api_quiz)
-        flask_app.add_url_rule("/api/quiz/submit", view_func=full_routes.api_quiz_submit, methods=["POST"])
+            flask_app.add_url_rule("/api/services", view_func=full_routes.api_services)
+            flask_app.add_url_rule("/api/services/<provider>", view_func=full_routes.api_services_by_provider)
+            flask_app.add_url_rule("/api/service/<service_id>", view_func=full_routes.api_service_detail)
+            flask_app.add_url_rule("/api/projects", view_func=full_routes.api_projects)
+            flask_app.add_url_rule("/api/search", view_func=full_routes.api_search)
+            flask_app.add_url_rule("/api/roadmap", view_func=full_routes.api_roadmap)
+            flask_app.add_url_rule("/api/compare", view_func=full_routes.api_compare)
+            flask_app.add_url_rule("/api/quiz", view_func=full_routes.api_quiz)
+            flask_app.add_url_rule("/api/quiz/submit", view_func=full_routes.api_quiz_submit, methods=["POST"])
 
-        from app.services import ValidationError
+            from app.services import ValidationError
 
-        @flask_app.errorhandler(ValidationError)
-        def handle_val_err(err: ValidationError):
-            return jsonify({"error": "Validation Error", "message": str(err)}), 400
-    except Exception:
-        # In minimal Vercel Lambda bundles (api/ only), /videos, /api/videos, and /api/health remain 100% operational.
-        pass
+            @flask_app.errorhandler(ValidationError)
+            def handle_val_err(err: ValidationError):
+                return jsonify({"error": "Validation Error", "message": str(err)}), 400
+        except Exception:
+            pass
 
     @flask_app.errorhandler(404)
     def handle_404(err):
@@ -490,9 +500,80 @@ def create_app() -> Flask:
     return flask_app
 
 
-app = create_app()
+def render_videos_stdlib(query_params: dict[str, list[str]]) -> str:
+    """Zero-dependency HTML renderer for /videos if Flask is unavailable in Lambda."""
+    provider = (query_params.get("provider") or ["all"])[0]
+    category = (query_params.get("category") or ["all"])[0]
+    difficulty = (query_params.get("difficulty") or ["all"])[0]
+    step = (query_params.get("step") or ["all"])[0]
+    q = (query_params.get("q") or [""])[0]
+    videos = filter_videos(provider=provider, category=category, difficulty=difficulty, step=step, q=q)
+    cards = []
+    for v in videos:
+        yid = html.escape(str(v.get("youtube_id") or ""))
+        title = html.escape(str(v.get("title") or ""))
+        chan = html.escape(str(v.get("channel") or ""))
+        step_lbl = html.escape(str(v.get("step_label") or ""))
+        goal = html.escape(str(v.get("learning_goal") or ""))
+        url = html.escape(str(v.get("official_url") or "#"))
+        cards.append(
+            f'<article class="card card-{html.escape(str(v.get("provider") or "ai_tools"))}">'
+            f'<div class="video-frame-wrap" style="margin-bottom:0.8rem;">'
+            f'<iframe src="https://www.youtube-nocookie.com/embed/{yid}" title="{title}" loading="lazy" allowfullscreen></iframe></div>'
+            f'<div class="badge-row" style="margin-bottom:0.45rem;"><span class="badge badge-ga">{step_lbl}</span>'
+            f'<span class="badge badge-neutral">{chan}</span></div>'
+            f'<h2 style="margin:0 0 0.35rem;font-size:1.02rem;">{title}</h2>'
+            f'<p style="margin:0 0 0.5rem;font-size:0.85rem;color:var(--text-secondary);">{goal}</p>'
+            f'<a href="{url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Watch on YouTube ↗</a></article>'
+        )
+    return (
+        '<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8" />'
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0" />'
+        '<title>Official Video Library — AI Cloud Academy</title>'
+        '<link rel="stylesheet" href="/css/style.css" /><script src="/js/app.js" defer></script></head>'
+        '<body><main class="page-content"><section class="hero-card">'
+        '<h1 class="hero-title">Step-by-Step Official AI Engineering Video Library</h1>'
+        f'<p class="hero-subtitle">Loaded {len(videos)} verified videos from JSON DB (<code>api/videos.json</code>).</p>'
+        '<a href="/" class="btn btn-primary btn-sm">Home</a></section>'
+        f'<div class="grid grid-3">{"".join(cards)}</div></main></body></html>'
+    )
 
-if __name__ == "__main__":
+
+if HAS_FLASK:
+    app = create_app()
+else:
+    class handler(BaseHTTPRequestHandler):  # noqa: N801
+        def do_GET(self):  # noqa: N802
+            parsed = urlparse(self.path)
+            qs = parse_qs(parsed.query)
+            if parsed.path == "/api/health":
+                payload = json.dumps({"status": "healthy", "mode": "stdlib-fallback", "videos_count": len(load_videos_db())}).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(payload)
+                return
+            if parsed.path == "/api/videos":
+                items = filter_videos(
+                    provider=(qs.get("provider") or ["all"])[0],
+                    category=(qs.get("category") or ["all"])[0],
+                    difficulty=(qs.get("difficulty") or ["all"])[0],
+                    step=(qs.get("step") or ["all"])[0],
+                    q=(qs.get("q") or [""])[0],
+                )
+                payload = json.dumps({"items": items, "pagination": {"total": len(items)}}).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(payload)
+                return
+            body = render_videos_stdlib(qs).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(body)
+
+if __name__ == "__main__" and HAS_FLASK:
     port = int(os.environ.get("PORT", "5000"))
     debug = os.environ.get("FLASK_ENV", "production") == "development"
     app.run(host="127.0.0.1", port=port, debug=debug)
